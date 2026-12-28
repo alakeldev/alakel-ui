@@ -18,5 +18,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alakeldev/alakel-ui.git"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
   }
 }

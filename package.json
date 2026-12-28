@@ -14,6 +14,12 @@
     "type": "git",
     "url": "git+https://github.com/alakeldev/alakel-ui.git"
   },
+  "scripts": {
+    "biome:check": "biome check .",
+    "biome:fix": "biome check --write .",
+    "stylelint:check": "stylelint \"**/*.css\" --allow-empty-input",
+    "stylelint:fix": "stylelint \"**/*.css\" --fix --allow-empty-input"
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "stylelint": "^18.3.0",

@@ -15,6 +15,7 @@
     "url": "git+https://github.com/alakeldev/alakel-ui.git"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.31.0"

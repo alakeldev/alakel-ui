@@ -1,11 +1,6 @@
 {
   "name": "alakel-ui",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/web/*",
-    "packages/native/*"
-  ],
   "version": "1.0.0",
   "description": "Alakel UI monorepo for reusable web and React Native components.",
   "author": "Abdullah Alakel",
@@ -21,5 +16,6 @@
   },
   "devDependencies": {
     "typescript": "^7.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

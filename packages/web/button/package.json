@@ -21,6 +21,9 @@
   "bugs": {
     "url": "https://github.com/alakeldev/alakel-ui/issues"
   },
+  "scripts": {
+    "tsc:check": "tsc --noEmit"
+  },
   "devDependencies": {
     "@types/react": "^19.3.4",
     "react": "^19.3.1"

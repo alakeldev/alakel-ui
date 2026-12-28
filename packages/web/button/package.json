@@ -1,0 +1,31 @@
+{
+  "name": "@alakel/button",
+  "version": "0.1.0",
+  "description": "A reusable React button component for web applications.",
+  "keywords": [
+    "react",
+    "button",
+    "ui",
+    "typescript",
+    "components"
+  ],
+  "author": "Abdullah Alakel",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alakeldev/alakel-ui.git",
+    "directory": "packages/web/button"
+  },
+  "homepage": "https://ui.alakel.dev/",
+  "bugs": {
+    "url": "https://github.com/alakeldev/alakel-ui/issues"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}

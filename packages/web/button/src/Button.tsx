@@ -14,6 +14,7 @@ export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   size?: ButtonSize;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
+  iconMotion?: boolean;
 }
 
 export function Button({
@@ -24,6 +25,7 @@ export function Button({
   className,
   startIcon,
   endIcon,
+  iconMotion = true,
   children,
   ...props
 }: ButtonProps) {
@@ -35,6 +37,7 @@ export function Button({
       data-variant={variant}
       data-palette={palette}
       data-size={size}
+      data-icon-motion={iconMotion}
     >
       {startIcon && (
         <span

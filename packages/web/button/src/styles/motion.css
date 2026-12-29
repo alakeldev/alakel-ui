@@ -1,10 +1,20 @@
+/* Directional icons can opt into a physical left or right hover movement. */
+.alakel-button-icon:has([data-alakel-direction="left"]) {
+  --alakel-button-inline-sign: -1;
+}
+
+.alakel-button-icon:has([data-alakel-direction="right"]) {
+  --alakel-button-inline-sign: 1;
+}
+
 /* Hover only on devices that actually support it, not touch-only screens. */
 @media (hover: hover) {
   .alakel-button:hover:not(:disabled) {
     --alakel-button-current-background: var(--alakel-button-hover-background);
   }
 
-  .alakel-button:hover:not(:disabled) .alakel-button-icon {
+  .alakel-button:hover:not(:disabled, [data-icon-motion="false"])
+    .alakel-button-icon {
     transform: translate(
       calc(
         var(--alakel-button-icon-hover-x) * var(--alakel-button-inline-sign) *

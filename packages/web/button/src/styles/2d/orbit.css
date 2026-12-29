@@ -9,7 +9,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .alakel-button[data-variant="orbit"]:hover:not(:disabled)
+  .alakel-button[data-variant="orbit"]:hover:not(:disabled, [data-icon-motion="false"])
     .alakel-button-start-icon::after {
     position: absolute;
     inset: -1px;

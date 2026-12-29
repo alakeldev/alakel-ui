@@ -1,0 +1,55 @@
+.alakel-button[data-palette="ink"] {
+  --alakel-button-fill: light-dark(#50372e, #21262d);
+  --alakel-button-on-fill: light-dark(#fff8ee, #f0f3f6);
+  --alakel-button-accent: #b9d5ed;
+  --alakel-button-on-accent: #1b2838;
+  --alakel-button-detail: light-dark(#f6ebdd, #e2e8f0);
+}
+
+.alakel-button[data-palette="garden"] {
+  --alakel-button-fill: light-dark(#a6b99f, #a3c4a2);
+  --alakel-button-on-fill: light-dark(#19291d, #17271b);
+  --alakel-button-accent: light-dark(#d93e29, #ff795f);
+  --alakel-button-on-accent: light-dark(#000, #181818);
+  --alakel-button-detail: light-dark(#314737, #253e2c);
+}
+
+.alakel-button[data-palette="alloy"] {
+  --alakel-button-fill: light-dark(#afc5d6, #f3d76b);
+  --alakel-button-on-fill: light-dark(#152334, #272723);
+  --alakel-button-accent: light-dark(#455d73, #5b4b1b);
+  --alakel-button-on-accent: #fff;
+  --alakel-button-detail: light-dark(#243c51, #493d19);
+}
+
+.alakel-button[data-palette="sky"] {
+  --alakel-button-fill: #22324c;
+  --alakel-button-on-fill: #fff;
+  --alakel-button-accent: #bbd7ef;
+  --alakel-button-on-accent: #14283b;
+  --alakel-button-detail: #c0d8ed;
+}
+
+.alakel-button[data-palette="oat"] {
+  --alakel-button-fill: light-dark(#d5b89b, #bbd7ef);
+  --alakel-button-on-fill: light-dark(#38281f, #203247);
+  --alakel-button-accent: light-dark(#50372e, #324f6a);
+  --alakel-button-on-accent: light-dark(#fff8ee, #fff);
+  --alakel-button-detail: light-dark(#50372e, #324f6a);
+}
+
+.alakel-button[data-palette="mint"] {
+  --alakel-button-fill: light-dark(#244b35, #d4e8d0);
+  --alakel-button-on-fill: light-dark(#f4f7f2, #1d3425);
+  --alakel-button-accent: light-dark(#a6d9b2, #37634a);
+  --alakel-button-on-accent: light-dark(#162c1e, #fff);
+  --alakel-button-detail: light-dark(#a6d9b2, #37634a);
+}
+
+.alakel-button[data-palette="plum"] {
+  --alakel-button-fill: light-dark(#433749, #cbb9d8);
+  --alakel-button-on-fill: light-dark(#fff5ff, #30233e);
+  --alakel-button-accent: light-dark(#d1bddf, #674b7a);
+  --alakel-button-on-accent: light-dark(#30233e, #fff);
+  --alakel-button-detail: light-dark(#eadcf1, #523b64);
+}

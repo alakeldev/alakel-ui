@@ -1,0 +1,22 @@
+.alakel-button[data-variant="orbit"] {
+  --alakel-button-radius: 999px;
+}
+
+.alakel-button[data-variant="orbit"] .alakel-button-start-icon {
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  padding: 0.125rem;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .alakel-button[data-variant="orbit"]:hover:not(:disabled)
+    .alakel-button-start-icon::after {
+    position: absolute;
+    inset: -1px;
+    border: 1px solid currentcolor;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    animation: alakel-button-ripple 1.5s ease-out infinite;
+  }
+}

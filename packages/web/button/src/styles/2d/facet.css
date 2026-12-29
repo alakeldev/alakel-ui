@@ -1,0 +1,106 @@
+.alakel-button[data-variant="facet"] {
+  --alakel-button-facet-cut-ratio: 0.3636;
+  --alakel-button-facet-edge: calc(
+    (var(--alakel-button-min-height) - 2px) *
+    var(--alakel-button-facet-cut-ratio)
+  );
+
+  padding-inline: calc(
+    var(--alakel-button-padding-inline) + var(--alakel-button-facet-edge)
+  );
+  overflow: clip;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.alakel-button[data-variant="facet"]::before,
+.alakel-button[data-variant="facet"]::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(
+    var(--alakel-button-facet-edge) 0,
+    calc(100% - var(--alakel-button-facet-edge)) 0,
+    100% 50%,
+    calc(100% - var(--alakel-button-facet-edge)) 100%,
+    var(--alakel-button-facet-edge) 100%,
+    0 50%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="facet"]::before {
+  inset: 0;
+  background-color: var(--alakel-button-outline);
+}
+
+.alakel-button[data-variant="facet"]::after {
+  --alakel-button-facet-edge: calc(
+    (var(--alakel-button-min-height) - 4px) *
+    var(--alakel-button-facet-cut-ratio)
+  );
+
+  inset: 1px;
+  background-color: var(--alakel-button-current-background);
+  transition: background-color var(--alakel-button-duration) ease;
+}
+
+.alakel-button[data-variant="facet"] .alakel-button-end-icon {
+  --alakel-button-icon-hover-x: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .alakel-button[data-variant="facet"] .alakel-button-label::before {
+    --alakel-button-facet-direction: calc(-1 * var(--alakel-button-inline-sign));
+
+    inset-inline-end: calc(100% + 0.375rem);
+  }
+
+  .alakel-button[data-variant="facet"] .alakel-button-label::after {
+    --alakel-button-facet-direction: var(--alakel-button-inline-sign);
+
+    inset-inline-start: calc(100% + 0.375rem);
+  }
+
+  .alakel-button[data-variant="facet"]:hover:not(:disabled, :has(.alakel-button-icon))
+    .alakel-button-label::before,
+  .alakel-button[data-variant="facet"]:hover:not(:disabled, :has(.alakel-button-icon))
+    .alakel-button-label::after {
+    position: absolute;
+    inset-block-start: 50%;
+
+    --alakel-button-facet-sweep-height: 1.1rem;
+
+    inline-size: calc(
+      var(--alakel-button-facet-sweep-height) *
+      var(--alakel-button-facet-cut-ratio)
+    );
+    block-size: var(--alakel-button-facet-sweep-height);
+    background-color: currentcolor;
+    clip-path: polygon(0 0, 24% 0, 100% 50%, 24% 100%, 0 100%, 76% 50%);
+    content: "";
+    pointer-events: none;
+    animation: alakel-button-facet-sweep 1.5s ease-out infinite;
+  }
+}
+
+@keyframes alakel-button-facet-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(var(--alakel-button-facet-direction));
+  }
+
+  12% {
+    opacity: 0.48;
+  }
+
+  65%,
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(1.5rem * var(--alakel-button-facet-direction)),
+        -50%
+      )
+      scaleX(var(--alakel-button-facet-direction));
+  }
+}

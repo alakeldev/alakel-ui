@@ -1,0 +1,45 @@
+/* Hover only on devices that actually support it, not touch-only screens. */
+@media (hover: hover) {
+  .alakel-button:hover:not(:disabled) {
+    --alakel-button-current-background: var(--alakel-button-hover-background);
+  }
+
+  .alakel-button:hover:not(:disabled) .alakel-button-icon {
+    transform: translate(
+      calc(
+        var(--alakel-button-icon-hover-x) * var(--alakel-button-inline-sign) *
+        var(--alakel-button-motion-scale)
+      ),
+      calc(var(--alakel-button-icon-hover-y) * var(--alakel-button-motion-scale))
+    );
+  }
+}
+
+.alakel-button:active:not(:disabled) {
+  --alakel-button-current-background: var(--alakel-button-active-background);
+
+  transform: translateY(
+    calc(var(--alakel-button-press-distance) * var(--alakel-button-motion-scale))
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alakel-button {
+    --alakel-button-duration: 0ms;
+    --alakel-button-motion-scale: 0;
+  }
+}
+
+/* Expanding ripple for decorative rings. */
+@keyframes alakel-button-ripple {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}

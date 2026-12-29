@@ -1,0 +1,23 @@
+.alakel-button[data-variant="ticket"] {
+  --alakel-button-icon-hover-y: 2px;
+
+  padding-inline: calc(var(--alakel-button-padding-inline) + 0.5rem);
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.alakel-button[data-variant="ticket"]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--alakel-button-outline);
+  border-radius: var(--alakel-button-radius);
+  background-color: var(--alakel-button-current-background);
+  mask-image:
+    radial-gradient(circle at left center, transparent 0.4rem, #000 0.43rem),
+    radial-gradient(circle at right center, transparent 0.4rem, #000 0.43rem);
+  mask-composite: intersect;
+  content: "";
+  transition: background-color var(--alakel-button-duration) ease;
+  pointer-events: none;
+}

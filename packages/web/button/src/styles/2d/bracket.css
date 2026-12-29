@@ -1,0 +1,25 @@
+.alakel-button[data-variant="bracket"] {
+  --alakel-button-icon-hover-x: 2px;
+
+  padding-inline: calc(var(--alakel-button-padding-inline) + 0.375rem);
+}
+
+.alakel-button[data-variant="bracket"]::before,
+.alakel-button[data-variant="bracket"]::after {
+  position: absolute;
+  inset-block: 0.375rem;
+  inline-size: 0.625rem;
+  border-block: 2px solid var(--alakel-button-detail);
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="bracket"]::before {
+  inset-inline-start: 0.375rem;
+  border-inline-start: 2px solid var(--alakel-button-detail);
+}
+
+.alakel-button[data-variant="bracket"]::after {
+  inset-inline-end: 0.375rem;
+  border-inline-end: 2px solid var(--alakel-button-detail);
+}

@@ -1,74 +1,31 @@
-import { Button } from "@alakel/button";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CircleDot,
-  Download,
-  Plug,
-  Plus,
-  Radio,
-  Rocket,
-  Save,
-  X,
-} from "lucide-react";
+  Button,
+  type Button2DVariant,
+  type ButtonProps,
+  button2DVariants,
+} from "@alakel/button";
 import { fn } from "storybook/test";
 import preview from "../.storybook/preview";
+import {
+  ButtonVariantGallery,
+  buttonArgs,
+  buttonArgTypes,
+  createIconControl,
+  flatIcons,
+} from "./Button.controls";
 
-const icons = {
-  None: null,
-  Save: <Save />,
-  Rocket: <Rocket />,
-  Download: <Download />,
-  CircleDot: <CircleDot />,
-  Radio: <Radio />,
-  Plug: <Plug />,
-  ArrowLeft: <ArrowLeft data-alakel-direction="left" />,
-  ArrowRight: <ArrowRight data-alakel-direction="right" />,
-  Check: <Check />,
-  Plus: <Plus />,
-  X: <X />,
-};
-
-const iconControl = {
-  control: "select" as const,
-  options: Object.keys(icons),
-  mapping: icons,
-};
+const iconControl = createIconControl(flatIcons);
 
 const meta = preview.meta({
-  title: "Web/Button",
+  title: "Web/Button/2D",
   component: Button,
-  args: {
-    children: "Button",
-    size: "md",
-    disabled: false,
-    startIcon: "None",
-    endIcon: "None",
-    iconMotion: true,
-    onClick: fn(),
-  },
+  args: { ...buttonArgs, onClick: fn() },
   argTypes: {
+    ...buttonArgTypes,
     variant: {
       control: "select",
-      options: [
-        "slate",
-        "rail",
-        "ticket",
-        "facet",
-        "orbit",
-        "beacon",
-        "bracket",
-      ],
+      options: [...button2DVariants],
     },
-    palette: {
-      control: "select",
-      options: ["ink", "garden", "alloy", "sky", "oat", "mint", "plum"],
-    },
-    size: { control: "select", options: ["sm", "md", "lg"] },
-    children: { control: "text" },
-    disabled: { control: "boolean" },
-    iconMotion: { control: "boolean" },
     startIcon: iconControl,
     endIcon: iconControl,
   },
@@ -84,6 +41,7 @@ export const Slate = meta.story({
     endIcon: "X",
   },
 });
+
 export const Rail = meta.story({
   args: {
     variant: "rail",
@@ -92,6 +50,7 @@ export const Rail = meta.story({
     startIcon: "Rocket",
   },
 });
+
 export const Ticket = meta.story({
   args: {
     variant: "ticket",
@@ -100,6 +59,7 @@ export const Ticket = meta.story({
     startIcon: "Download",
   },
 });
+
 export const Facet = meta.story({
   args: {
     variant: "facet",
@@ -108,6 +68,7 @@ export const Facet = meta.story({
     disabled: false,
   },
 });
+
 export const Orbit = meta.story({
   args: {
     variant: "orbit",
@@ -116,6 +77,7 @@ export const Orbit = meta.story({
     startIcon: "CircleDot",
   },
 });
+
 export const Beacon = meta.story({
   args: {
     variant: "beacon",
@@ -124,6 +86,7 @@ export const Beacon = meta.story({
     startIcon: "Radio",
   },
 });
+
 export const Bracket = meta.story({
   args: {
     variant: "bracket",
@@ -131,4 +94,29 @@ export const Bracket = meta.story({
     children: "Connect",
     startIcon: "Plug",
   },
+});
+
+const examples = {
+  slate: Slate.input.args,
+  rail: Rail.input.args,
+  ticket: Ticket.input.args,
+  facet: Facet.input.args,
+  orbit: Orbit.input.args,
+  beacon: Beacon.input.args,
+  bracket: Bracket.input.args,
+} satisfies Record<Button2DVariant, ButtonProps>;
+
+export const VariantCollection = meta.story({
+  parameters: {
+    controls: { exclude: ["variant", "children", "startIcon", "endIcon"] },
+  },
+  args: { palette: "sky", size: "md" },
+  render: (args) => (
+    <ButtonVariantGallery
+      variants={button2DVariants}
+      examples={examples}
+      args={args}
+      icons={iconControl.mapping}
+    />
+  ),
 });

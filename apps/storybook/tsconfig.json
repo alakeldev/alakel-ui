@@ -8,7 +8,8 @@
     "jsx": "react-jsx",
     "noEmit": true,
     "paths": {
-      "@alakel/button": ["../../packages/web/button/src/index.ts"]
+      "@alakel/button": ["../../packages/web/button/src/index.ts"],
+      "@alakel/icons": ["../../packages/web/icons/src/index.ts"]
     }
   },
   "include": [

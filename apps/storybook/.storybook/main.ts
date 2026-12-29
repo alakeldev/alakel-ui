@@ -10,6 +10,12 @@ export default defineMain({
     return mergeConfig(config, {
       resolve: {
         alias: {
+          "@alakel/icons": fileURLToPath(
+            new URL(
+              "../../../packages/web/icons/src/index.ts",
+              import.meta.url,
+            ),
+          ),
           "@alakel/button": fileURLToPath(
             new URL(
               "../../../packages/web/button/src/index.ts",

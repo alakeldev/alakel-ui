@@ -203,6 +203,9 @@ importers:
       '@alakel/button':
         specifier: workspace:*
         version: link:../../packages/web/button
+      '@alakel/icons':
+        specifier: workspace:*
+        version: link:../../packages/web/icons
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)

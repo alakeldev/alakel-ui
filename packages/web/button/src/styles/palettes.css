@@ -53,3 +53,11 @@
   --alakel-button-on-accent: light-dark(#30233e, #fff);
   --alakel-button-detail: light-dark(#eadcf1, #523b64);
 }
+
+.alakel-button[data-palette="ice"] {
+  --alakel-button-fill: light-dark(#bfd9e9, #29445d);
+  --alakel-button-on-fill: light-dark(#172a3d, #eafaff);
+  --alakel-button-accent: light-dark(#77abc9, #699fbc);
+  --alakel-button-on-accent: #14283b;
+  --alakel-button-detail: light-dark(#325b78, #c2eafb);
+}

@@ -1,0 +1,16 @@
+.alakel-button[data-variant="bloom"] {
+  --alakel-button-radius: 999px;
+
+  border-color: color-mix(in srgb, var(--alakel-button-fill), black 16%);
+  background: radial-gradient(ellipse at 50% 0, rgb(255 255 255 / 10%), transparent 70%), linear-gradient(170deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+  box-shadow: inset 0 2px 3px rgb(255 255 255 / 25%), inset 0 -3px 4px rgb(0 0 0 / 16%), 0 4px 0 var(--alakel-button-3d-edge), 0 6px 8px rgb(0 0 0 / 17%);
+}
+
+.alakel-button[data-variant="bloom"] .alakel-button-start-icon {
+  --alakel-button-icon-hover-y: 1px;
+
+  padding: 0.25rem;
+  border-radius: 40%;
+  background: color-mix(in srgb, var(--alakel-button-fill), black 12%);
+  box-shadow: inset 1px 2px 3px rgb(0 0 0 / 34%), 0 1px 0 rgb(255 255 255 / 26%);
+}

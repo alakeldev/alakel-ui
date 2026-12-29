@@ -1,0 +1,50 @@
+.alakel-button[data-variant="fold"] {
+  --alakel-button-radius: 1rem;
+
+  padding-inline-end: calc(var(--alakel-button-padding-inline) + 1rem);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.alakel-button[data-variant="fold"]::before,
+.alakel-button[data-variant="fold"]::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="fold"]::before {
+  inset: 0 0 -2px;
+  border-radius: var(--alakel-button-radius) 0 0 var(--alakel-button-radius);
+  clip-path: polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%);
+  background: linear-gradient(160deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom) 90%, var(--alakel-button-3d-edge));
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / 27%);
+}
+
+.alakel-button[data-variant="fold"]::after {
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 30%;
+  clip-path: polygon(47% 0, 100% 50%, 47% 100%, 0 100%);
+  background: linear-gradient(125deg, var(--alakel-button-3d-edge), var(--alakel-button-accent) 70%, var(--alakel-button-3d-glint));
+  transition: opacity var(--alakel-button-duration) ease;
+}
+
+.alakel-button[data-variant="fold"]:dir(rtl)::before,
+.alakel-button[data-variant="fold"]:dir(rtl)::after {
+  transform: scaleX(-1);
+}
+
+.alakel-button[data-variant="fold"] .alakel-button-end-icon {
+  --alakel-button-icon-hover-x: 3px;
+}
+
+.alakel-button[data-variant="fold"]:hover:not(:disabled)::after {
+  opacity: 0.72;
+}
+
+.alakel-button[data-variant="fold"]:active:not(:disabled) {
+  box-shadow: none;
+}

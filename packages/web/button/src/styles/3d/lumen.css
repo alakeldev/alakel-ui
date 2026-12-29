@@ -1,0 +1,19 @@
+.alakel-button[data-variant="lumen"] {
+  --alakel-button-radius: 1.15rem;
+
+  border: 2px solid var(--alakel-button-3d-glint);
+  background: radial-gradient(ellipse at 12% 0, rgb(255 255 255 / 15%), transparent 62%), linear-gradient(160deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--alakel-button-accent), transparent 55%), inset 0 2px 5px rgb(255 255 255 / 26%), 0 3px 0 var(--alakel-button-3d-edge), 0 3px 12px color-mix(in srgb, var(--alakel-button-accent), transparent 53%);
+}
+
+.alakel-button[data-variant="lumen"] .alakel-button-start-icon {
+  color: var(--alakel-button-on-accent);
+
+  --alakel-icon-mark: var(--alakel-button-accent);
+  --alakel-button-icon-hover-y: -2px;
+
+  padding: 0.15rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, var(--alakel-button-3d-glint), var(--alakel-button-accent) 55%, var(--alakel-button-3d-edge));
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / 50%), 0 1px 4px rgb(0 0 0 / 24%);
+}

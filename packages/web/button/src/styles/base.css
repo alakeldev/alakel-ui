@@ -114,3 +114,11 @@
   inline-size: 100%;
   block-size: 100%;
 }
+
+.alakel-button[data-dimension="3d"] {
+  --alakel-button-icon-size: 1.375em;
+}
+
+.alakel-button[data-dimension="3d"][data-size="sm"] {
+  --alakel-button-icon-size: 1.25em;
+}

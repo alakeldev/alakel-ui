@@ -1,12 +1,73 @@
+"use client";
+
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { getIconMotionProfile, pointerMotionHandlers } from "./pointerMotion";
 import "./styles/index.css";
 
-export type ButtonVariant =
-  "slate" | "rail" | "ticket" | "facet" | "orbit" | "beacon" | "bracket";
+export const button2DVariants = [
+  "slate",
+  "rail",
+  "ticket",
+  "facet",
+  "orbit",
+  "beacon",
+  "bracket",
+] as const;
+export const button3DVariants = [
+  "inset",
+  "chamfer",
+  "latch",
+  "fold",
+  "lumen",
+  "tide",
+  "pebble",
+  "halo",
+  "opal",
+  "groove",
+  "molten",
+  "bloom",
+  "aurora",
+  "onyx",
+  "cushion",
+  "chrome",
+  "crystal",
+] as const;
+export type Button2DVariant = (typeof button2DVariants)[number];
+export type Button3DVariant = (typeof button3DVariants)[number];
+export type ButtonVariant = Button2DVariant | Button3DVariant;
+const flatVariants = new Set<ButtonVariant>(button2DVariants);
 
-export type ButtonPalette =
-  "ink" | "garden" | "alloy" | "sky" | "oat" | "mint" | "plum";
-export type ButtonSize = "sm" | "md" | "lg";
+export const buttonPalettes = [
+  "ink",
+  "garden",
+  "alloy",
+  "sky",
+  "oat",
+  "mint",
+  "plum",
+  "ice",
+] as const;
+export const buttonSizes = ["sm", "md", "lg"] as const;
+export type ButtonPalette = (typeof buttonPalettes)[number];
+export type ButtonSize = (typeof buttonSizes)[number];
+
+function ButtonIcon({
+  position,
+  children,
+}: {
+  position: "start" | "end";
+  children?: ReactNode;
+}) {
+  if (children == null || children === false) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={`alakel-button-icon alakel-button-${position}-icon`}
+    >
+      {children}
+    </span>
+  );
+}
 
 export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: ButtonVariant;
@@ -27,37 +88,43 @@ export function Button({
   endIcon,
   iconMotion = true,
   children,
+  onPointerEnter,
+  onPointerMove,
+  onPointerLeave,
+  onPointerCancel,
   ...props
 }: ButtonProps) {
+  const is3D = !flatVariants.has(variant);
+  const motionProfile = is3D ? getIconMotionProfile(variant) : undefined;
+  const handlers = pointerMotionHandlers(
+    motionProfile,
+    iconMotion && Boolean(startIcon || endIcon),
+    {
+      onPointerEnter,
+      onPointerMove,
+      onPointerLeave,
+      onPointerCancel,
+    },
+  );
+
   return (
     <button
       {...props}
       type={type}
       className={className ? `alakel-button ${className}` : "alakel-button"}
       data-variant={variant}
+      data-dimension={is3D ? "3d" : "2d"}
       data-palette={palette}
       data-size={size}
       data-icon-motion={iconMotion}
+      data-icon-motion-profile={motionProfile}
+      {...handlers}
     >
-      {startIcon && (
-        <span
-          aria-hidden="true"
-          className="alakel-button-icon alakel-button-start-icon"
-        >
-          {startIcon}
-        </span>
-      )}
+      <ButtonIcon position="start">{startIcon}</ButtonIcon>
       <span className="alakel-button-label">
         <span className="alakel-button-text">{children}</span>
       </span>
-      {endIcon && (
-        <span
-          aria-hidden="true"
-          className="alakel-button-icon alakel-button-end-icon"
-        >
-          {endIcon}
-        </span>
-      )}
+      <ButtonIcon position="end">{endIcon}</ButtonIcon>
     </button>
   );
 }

@@ -1,0 +1,20 @@
+.alakel-button[data-variant="chrome"] {
+  --alakel-button-radius: 999px;
+
+  border: 4px solid transparent;
+  background:
+    linear-gradient(160deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom)) padding-box,
+    linear-gradient(175deg, #676e79 0%, #fff 16%, #a4afbd 30%, #373d49 48%, #f6f7fa 64%, #808c9c 82%, #d5dce5) border-box;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 45%), inset 0 2px 3px rgb(0 0 0 / 10%), 0 3px 0 #626a75, 0 5px 9px rgb(0 0 0 / 22%);
+}
+
+.alakel-button[data-variant="chrome"] .alakel-button-start-icon {
+  --alakel-icon-mark: #e6ecf2;
+  --alakel-button-icon-hover-x: 2px;
+
+  padding: 0.12rem;
+  color: #172033;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, #f9fafb, #929ba8, #e6ecf2, #727c8a, #f9fafb);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 32%);
+}

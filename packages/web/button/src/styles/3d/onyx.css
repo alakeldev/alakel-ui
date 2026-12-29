@@ -1,0 +1,33 @@
+.alakel-button[data-variant="onyx"] {
+  --alakel-button-3d-cut: 0.8rem;
+
+  padding-inline: calc(var(--alakel-button-padding-inline) + 4px);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.alakel-button[data-variant="onyx"]::before,
+.alakel-button[data-variant="onyx"]::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(var(--alakel-button-3d-cut) 0, calc(100% - var(--alakel-button-3d-cut)) 0, 100% 28%, 100% 72%, calc(100% - var(--alakel-button-3d-cut)) 100%, var(--alakel-button-3d-cut) 100%, 0 72%, 0 28%);
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="onyx"]::before {
+  inset: 0 -1px -4px;
+  background: linear-gradient(155deg, var(--alakel-button-3d-glint), var(--alakel-button-3d-edge) 38%, var(--alakel-button-3d-edge) 63%, var(--alakel-button-accent) 85%, var(--alakel-button-3d-edge));
+}
+
+.alakel-button[data-variant="onyx"]::after {
+  --alakel-button-3d-cut: 0.5rem;
+
+  inset: 4px 5px 2px;
+  background: linear-gradient(155deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+}
+
+.alakel-button[data-variant="onyx"]:active:not(:disabled) {
+  box-shadow: none;
+}

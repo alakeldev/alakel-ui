@@ -1,7 +1,15 @@
 export type {
+  Button2DVariant,
+  Button3DVariant,
   ButtonPalette,
   ButtonProps,
   ButtonSize,
   ButtonVariant,
 } from "./Button";
-export { Button } from "./Button";
+export {
+  Button,
+  button2DVariants,
+  button3DVariants,
+  buttonPalettes,
+  buttonSizes,
+} from "./Button";

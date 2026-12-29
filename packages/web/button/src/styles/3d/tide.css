@@ -1,0 +1,30 @@
+.alakel-button[data-variant="tide"] {
+  --alakel-button-radius: 999px;
+
+  overflow: clip;
+}
+
+.alakel-button[data-variant="tide"]::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -24%;
+  inset-inline-start: -4%;
+  inline-size: 40%;
+  block-size: 150%;
+  border-radius: 35% 65% 70% 30%;
+  background: linear-gradient(140deg, var(--alakel-button-3d-glint), color-mix(in srgb, var(--alakel-button-accent), var(--alakel-button-fill) 55%));
+  box-shadow: 3px 2px 4px rgb(0 0 0 / 22%), inset 0 1px 2px rgb(255 255 255 / 32%);
+  opacity: 0.35;
+  content: "";
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .alakel-button[data-variant="tide"]::before {
+    transition: transform 320ms ease;
+  }
+
+  .alakel-button[data-variant="tide"]:hover:not(:disabled)::before {
+    transform: translateX(calc(5px * var(--alakel-button-inline-sign))) rotate(7deg);
+  }
+}

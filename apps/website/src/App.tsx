@@ -17,9 +17,9 @@ export function App() {
             Original, reusable UI components for React and React Native.
           </p>
           <p className="about">
-            Alakel UI is built with TypeScript and designed for thoughtful,
-            adaptable interfaces. Explore independently published packages for
-            the web, with support for mobile in development.
+            Alakel UI is an open-source library built with TypeScript. Its
+            approach centers on independent packages, giving you the freedom to
+            choose what fits your next web or mobile application.
           </p>
           <p className="credit">
             Created by <a href="https://alakel.dev/">Abdullah Alakel</a>

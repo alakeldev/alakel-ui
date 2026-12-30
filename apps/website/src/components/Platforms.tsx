@@ -9,14 +9,14 @@ export function Platforms() {
     <section className="platforms" aria-label="Explore components by platform">
       <PlatformCard
         title="React Web Components"
-        description="Explore original Button and 3D Icons packages for React, with interactive documentation."
+        description="Explore Alakel UI packages for the web and discover what you can build with React through interactive documentation."
         icon={<Monitor size={30} />}
         href={webStorybookUrl}
         linkLabel="Explore Web Storybook"
       />
       <PlatformCard
         title="React Native Components"
-        description="Discover platform-specific components designed for React Native mobile applications."
+        description="Discover Alakel UI packages for React Native and explore possibilities for mobile applications through interactive documentation."
         icon={<Smartphone size={30} />}
         href={nativeStorybookUrl}
         linkLabel="Explore Native Storybook"

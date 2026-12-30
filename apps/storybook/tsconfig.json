@@ -6,15 +6,7 @@
     "moduleResolution": "Bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "noEmit": true,
-    "paths": {
-      "@alakel/button": ["../../packages/web/button/src/index.ts"],
-      "@alakel/icons": ["../../packages/web/icons/src/index.ts"]
-    }
+    "noEmit": true
   },
-  "include": [
-    ".storybook",
-    "stories",
-    "../../packages/web/button/src/styles.d.ts"
-  ]
+  "include": [".storybook", "stories"]
 }

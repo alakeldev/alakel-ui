@@ -1,6 +1,6 @@
 import { memo } from "react";
-import { type Material, type ObjectModel, objectModels } from "./models";
-import type { Icon3DName } from "./shapes";
+import { type Material, type ObjectModel, objectModels } from "./models.js";
+import type { Icon3DName } from "./shapes.js";
 
 type GradientMaterial = Exclude<Material, "mark" | "light" | "dark">;
 type Stop = readonly [offset: number, color: string];

@@ -23,7 +23,9 @@
     "url": "https://github.com/alakeldev/alakel-ui/issues"
   },
   "scripts": {
-    "tsc:check": "tsc --noEmit"
+    "tsc:check": "tsc --noEmit",
+    "build": "node ../../../scripts/build-web-package.mjs",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
@@ -31,5 +33,21 @@
   },
   "peerDependencies": {
     "react": "^19.3.1"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -7,9 +7,9 @@ import {
   IconMaterials,
   materialColor,
   wallShade,
-} from "./materials";
-import { surfacesFor } from "./projection";
-import type { Icon3DName } from "./shapes";
+} from "./materials.js";
+import { surfacesFor } from "./projection.js";
+import type { Icon3DName } from "./shapes.js";
 
 export interface Icon3DProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: Icon3DName;

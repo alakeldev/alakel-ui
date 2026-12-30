@@ -2,7 +2,16 @@
 
 An original set of 77 dimensional React SVG icons. It uses no third-party icon assets, drawing libraries or WebGL context. The 24 × 24 design grid uses static beveled and side surfaces with consistent lighting. Colors inherit the surrounding button palette.
 
+## Installation
+
+```bash
+npm install @alakel/icons
+```
+
+For use with `@alakel/button` (installed separately):
+
 ```tsx
+import "@alakel/button/styles.css";
 import { Button } from "@alakel/button";
 import { Icon3D } from "@alakel/icons";
 

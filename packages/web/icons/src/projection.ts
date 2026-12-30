@@ -1,6 +1,6 @@
-import { extrude, faceTransform, type Mesh } from "./geometry";
-import { type Material, type ObjectModel, objectModels } from "./models";
-import { type Icon3DName, iconShapes } from "./shapes";
+import { extrude, faceTransform, type Mesh } from "./geometry.js";
+import { type Material, type ObjectModel, objectModels } from "./models.js";
+import { type Icon3DName, iconShapes } from "./shapes.js";
 
 type Surface = {
   path: string;

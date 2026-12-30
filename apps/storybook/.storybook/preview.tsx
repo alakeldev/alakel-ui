@@ -1,4 +1,5 @@
 import { definePreview } from "@storybook/react-vite";
+import "@alakel/button/styles.css";
 
 export default definePreview({
   addons: [],

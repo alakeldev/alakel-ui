@@ -1,4 +1,10 @@
-import { arcBand, capsule, circle, rect, roundedPolygon } from "./primitives";
+import {
+  arcBand,
+  capsule,
+  circle,
+  rect,
+  roundedPolygon,
+} from "./primitives.js";
 
 type IconShape = {
   path: string;

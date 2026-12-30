@@ -5,11 +5,11 @@ export type {
   ButtonProps,
   ButtonSize,
   ButtonVariant,
-} from "./Button";
+} from "./Button.js";
 export {
   Button,
   button2DVariants,
   button3DVariants,
   buttonPalettes,
   buttonSizes,
-} from "./Button";
+} from "./Button.js";

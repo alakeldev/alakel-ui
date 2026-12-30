@@ -7,8 +7,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-packages": "pnpm --filter @alakel/button --filter @alakel/icons build",
+    "storybook": "pnpm run build-packages && storybook dev -p 6006",
+    "build-storybook": "pnpm run build-packages && storybook build",
+    "tsc:check": "pnpm run build-packages && tsc --noEmit"
   },
   "dependencies": {
     "@alakel/button": "workspace:*",

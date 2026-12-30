@@ -1,7 +1,6 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import "./styles/index.css";
 
 export const button2DVariants = [
   "slate",

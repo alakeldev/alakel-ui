@@ -1,5 +1,11 @@
-import { capsule, circle, polygon, rect, roundedPolygon } from "./primitives";
-import type { Icon3DName } from "./shapes";
+import {
+  capsule,
+  circle,
+  polygon,
+  rect,
+  roundedPolygon,
+} from "./primitives.js";
+import type { Icon3DName } from "./shapes.js";
 
 export type Material =
   | "metal"

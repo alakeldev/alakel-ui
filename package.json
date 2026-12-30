@@ -19,7 +19,8 @@
     "biome:fix": "biome check --write .",
     "stylelint:check": "stylelint \"**/*.css\" --allow-empty-input",
     "stylelint:fix": "stylelint \"**/*.css\" --fix --allow-empty-input",
-    "release:prepare": "changeset && changeset version"
+    "release:prepare": "changeset && changeset version",
+    "release": "changeset publish"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

@@ -1,0 +1,122 @@
+.alakel-button {
+  --alakel-button-radius: 0.625rem;
+  --alakel-button-duration: 160ms;
+  --alakel-button-motion-scale: 1;
+  --alakel-button-min-height: 48px;
+  --alakel-button-width: 12rem;
+  --alakel-button-padding-inline: 1.125rem;
+  --alakel-button-font-size: 1rem;
+  --alakel-button-icon-size: 1.25em;
+  --alakel-button-gap: 0.625rem;
+  --alakel-button-rest-background: var(--alakel-button-fill);
+  --alakel-button-hover-background: color-mix(in oklab, var(--alakel-button-fill), var(--alakel-button-on-fill) 7%);
+  --alakel-button-active-background: color-mix(in oklab, var(--alakel-button-fill), var(--alakel-button-on-fill) 13%);
+  --alakel-button-current-background: var(--alakel-button-rest-background);
+  --alakel-button-text-color: var(--alakel-button-on-fill);
+  --alakel-button-press-distance: 1px;
+  --alakel-button-inline-sign: 1;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--alakel-button-gap);
+  box-sizing: border-box;
+  min-block-size: var(--alakel-button-min-height);
+  inline-size: var(--alakel-button-width);
+  max-inline-size: 100%;
+  min-inline-size: min(44px, 100%);
+  flex-shrink: 0;
+  padding: 0.625rem var(--alakel-button-padding-inline);
+  border: 1px solid var(--alakel-button-outline);
+  border-radius: var(--alakel-button-radius);
+  appearance: none;
+  background-color: var(--alakel-button-current-background);
+  color: var(--alakel-button-text-color);
+  font: inherit;
+  font-size: var(--alakel-button-font-size);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color var(--alakel-button-duration) ease,
+    border-color var(--alakel-button-duration) ease,
+    color var(--alakel-button-duration) ease,
+    transform var(--alakel-button-duration) ease;
+}
+
+.alakel-button:dir(rtl) {
+  --alakel-button-inline-sign: -1;
+}
+
+.alakel-button[data-size="sm"] {
+  --alakel-button-min-height: 44px;
+  --alakel-button-width: 9rem;
+  --alakel-button-padding-inline: 0.625rem;
+  --alakel-button-font-size: 0.8125rem;
+  --alakel-button-icon-size: 1.125em;
+  --alakel-button-gap: 0.375rem;
+}
+
+.alakel-button[data-size="lg"] {
+  --alakel-button-min-height: 56px;
+  --alakel-button-width: 14rem;
+  --alakel-button-padding-inline: 1.5rem;
+  --alakel-button-font-size: 1.125rem;
+}
+
+.alakel-button:focus-visible {
+  outline: 2px solid var(--alakel-button-focus);
+  outline-offset: 3px;
+}
+
+.alakel-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.alakel-button-label {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.alakel-button-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alakel-button[data-variant="facet"]:has(.alakel-button-end-icon)
+  .alakel-button-label {
+  flex: 1;
+}
+
+.alakel-button-icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--alakel-button-icon-size);
+  block-size: var(--alakel-button-icon-size);
+  box-sizing: content-box;
+  transition: transform var(--alakel-button-duration) ease;
+}
+
+.alakel-button-icon > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.alakel-button[data-dimension="3d"] {
+  --alakel-button-icon-size: 1.375em;
+}
+
+.alakel-button[data-dimension="3d"][data-size="sm"] {
+  --alakel-button-icon-size: 1.25em;
+}

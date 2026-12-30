@@ -1,0 +1,31 @@
+{
+  "name": "@alakel/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive development and documentation for Alakel UI components.",
+  "author": "Abdullah Alakel",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "tsc:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@alakel/button": "0.1.0",
+    "@alakel/icons": "0.1.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.1",
+    "@storybook/addon-docs": "^11.1.1",
+    "@storybook/react-vite": "^11.1.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "storybook": "^11.1.1",
+    "vite": "^8.4.6"
+  }
+}

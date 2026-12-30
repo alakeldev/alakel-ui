@@ -1,0 +1,73 @@
+.alakel-button[data-variant="latch"] {
+  --alakel-button-radius: 0.875rem;
+  --alakel-button-press-distance: 0px;
+  --alakel-button-latch-travel: 2px;
+
+  padding-inline: calc(var(--alakel-button-padding-inline) + 4px);
+  border: 1px solid #4d535e;
+  background: linear-gradient(155deg, #454b56, #161a21 60%, #0c0f13);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 27%), 0 3px 0 #11151a, 0 6px 9px rgb(0 0 0 / 25%);
+}
+
+.alakel-button[data-variant="latch"]::before,
+.alakel-button[data-variant="latch"]::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="latch"]::before {
+  inset: 3px;
+  border-radius: calc(var(--alakel-button-radius) - 3px);
+  background: #0c1015;
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 70%), 0 1px 0 rgb(255 255 255 / 14%);
+}
+
+.alakel-button[data-variant="latch"]::after {
+  inset: 5px 5px 7px;
+  border: 1px solid var(--alakel-button-3d-glint);
+  border-radius: calc(var(--alakel-button-radius) - 6px);
+  background: linear-gradient(165deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 32%), inset 0 -2px 3px rgb(0 0 0 / 22%), 0 2px 0 var(--alakel-button-3d-edge);
+  transition: transform var(--alakel-button-duration) ease, box-shadow var(--alakel-button-duration) ease;
+}
+
+.alakel-button[data-variant="latch"] .alakel-button-label {
+  transition: transform var(--alakel-button-duration) ease;
+}
+
+.alakel-button[data-variant="latch"] .alakel-button-start-icon {
+  --alakel-icon-mark: var(--alakel-button-accent);
+
+  box-sizing: border-box;
+  inline-size: calc(var(--alakel-button-icon-size) + 0.22rem);
+  block-size: calc(var(--alakel-button-icon-size) + 0.22rem);
+  padding: 0.1rem;
+  overflow: hidden;
+  border: 1px solid var(--alakel-button-3d-edge);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, color-mix(in oklab, var(--alakel-button-accent), white 12%), var(--alakel-button-accent) 70%, color-mix(in oklab, var(--alakel-button-accent), black 18%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 42%), 0 2px 3px rgb(0 0 0 / 46%);
+  color: var(--alakel-button-on-accent);
+}
+
+
+.alakel-button[data-variant="latch"]:active:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 27%), 0 3px 0 #11151a, 0 6px 9px rgb(0 0 0 / 25%);
+}
+
+.alakel-button[data-variant="latch"]:active:not(:disabled)::after,
+.alakel-button[data-variant="latch"]:active:not(:disabled) .alakel-button-label,
+.alakel-button[data-variant="latch"]:active:not(:disabled) .alakel-button-icon {
+  transform: translateY(calc(var(--alakel-button-latch-travel) * var(--alakel-button-motion-scale)));
+}
+
+.alakel-button[data-variant="latch"]:active:not(:disabled)::after {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 35%);
+}
+
+.alakel-button[data-variant="latch"] .alakel-button-start-icon > svg {
+  inline-size: 88%;
+  block-size: 88%;
+}

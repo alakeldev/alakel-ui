@@ -1,0 +1,17 @@
+.alakel-button[data-variant="pebble"] {
+  --alakel-button-radius: calc(var(--alakel-button-min-height) / 2);
+
+  background: radial-gradient(ellipse at 64% 4%, rgb(255 255 255 / 12%), transparent 70%), linear-gradient(155deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+}
+
+.alakel-button[data-variant="pebble"] .alakel-button-start-icon {
+  color: var(--alakel-button-on-accent);
+
+  --alakel-icon-mark: var(--alakel-button-accent);
+
+  padding: 0.25rem;
+  border: 1px solid color-mix(in srgb, var(--alakel-button-fill), black 20%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 20%, var(--alakel-button-3d-glint), var(--alakel-button-accent));
+  box-shadow: inset 1px 2px 2px rgb(255 255 255 / 30%), 0 2px 4px rgb(0 0 0 / 28%);
+}

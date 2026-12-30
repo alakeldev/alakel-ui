@@ -1,0 +1,18 @@
+:where([data-alakel-theme="light"]) {
+  --alakel-color-scheme: light;
+}
+
+:where([data-alakel-theme="dark"]) {
+  --alakel-color-scheme: dark;
+}
+
+:where([data-alakel-theme="system"]) {
+  --alakel-color-scheme: light dark;
+}
+
+.alakel-button {
+  color-scheme: var(--alakel-color-scheme, light dark);
+
+  --alakel-button-focus: light-dark(#334155, #e2e8f0);
+  --alakel-button-outline: light-dark(#64748b, #94a3b8);
+}

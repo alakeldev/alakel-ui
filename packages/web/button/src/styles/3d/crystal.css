@@ -1,0 +1,78 @@
+.alakel-button[data-variant="crystal"] {
+  --alakel-button-crystal-cut: 0.8rem;
+  --alakel-button-crystal-travel: 2px;
+  --alakel-button-press-distance: 0px;
+
+  padding-inline: calc(var(--alakel-button-padding-inline) + 4px);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--alakel-button-3d-edge), transparent 66%));
+}
+
+.alakel-button[data-variant="crystal"]::before,
+.alakel-button[data-variant="crystal"]::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(
+    var(--alakel-button-crystal-cut) 0,
+    calc(100% - var(--alakel-button-crystal-cut)) 0,
+    100% var(--alakel-button-crystal-cut),
+    100% calc(100% - var(--alakel-button-crystal-cut)),
+    calc(100% - var(--alakel-button-crystal-cut)) 100%,
+    var(--alakel-button-crystal-cut) 100%,
+    0 calc(100% - var(--alakel-button-crystal-cut)),
+    0 var(--alakel-button-crystal-cut)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="crystal"]::before {
+  inset: -1px;
+  background: conic-gradient(
+    from 25deg,
+    var(--alakel-button-3d-glint),
+    var(--alakel-button-accent) 15%,
+    var(--alakel-button-3d-glint) 25%,
+    color-mix(in oklab, var(--alakel-button-accent), black 25%) 35%,
+    var(--alakel-button-3d-glint) 44%,
+    var(--alakel-button-3d-edge) 54%,
+    var(--alakel-button-3d-glint) 69%,
+    var(--alakel-button-accent) 78%,
+    var(--alakel-button-3d-glint) 90%
+  );
+}
+
+.alakel-button[data-variant="crystal"]::after {
+  --alakel-button-crystal-cut: 0.5rem;
+
+  inset: 3px;
+  background:
+    linear-gradient(115deg, transparent 0 23%, light-dark(rgb(255 255 255 / 32%), rgb(255 255 255 / 13%)) 23% 29%, transparent 29% 70%, light-dark(rgb(255 255 255 / 22%), rgb(255 255 255 / 9%)) 70% 79%, transparent 79%),
+    linear-gradient(160deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom) 54%, var(--alakel-button-3d-top));
+  background-position: 0 0;
+  background-size: 130% 100%, 100% 100%;
+  box-shadow: inset 0 1px 3px rgb(255 255 255 / 42%), inset 0 -3px 4px rgb(0 0 0 / 18%);
+  transition: background-position var(--alakel-button-duration) ease, transform var(--alakel-button-duration) ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .alakel-button[data-variant="crystal"]:hover:not(:disabled)::after {
+    background-position: 100% 0, 0 0;
+  }
+}
+
+.alakel-button[data-variant="crystal"] .alakel-button-label {
+  transition: transform var(--alakel-button-duration) ease;
+}
+
+.alakel-button[data-variant="crystal"]:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.alakel-button[data-variant="crystal"]:active:not(:disabled)::after,
+.alakel-button[data-variant="crystal"]:active:not(:disabled) .alakel-button-label,
+.alakel-button[data-variant="crystal"]:active:not(:disabled) .alakel-button-icon {
+  transform: translateY(calc(var(--alakel-button-crystal-travel) * var(--alakel-button-motion-scale)));
+}

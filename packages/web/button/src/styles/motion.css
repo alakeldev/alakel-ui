@@ -1,0 +1,20 @@
+@media (hover: hover) {
+  .alakel-button:hover:not(:disabled) {
+    --alakel-button-current-background: var(--alakel-button-hover-background);
+  }
+}
+
+.alakel-button:active:not(:disabled) {
+  --alakel-button-current-background: var(--alakel-button-active-background);
+
+  transform: translateY(
+    calc(var(--alakel-button-press-distance) * var(--alakel-button-motion-scale))
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alakel-button {
+    --alakel-button-duration: 0ms;
+    --alakel-button-motion-scale: 0;
+  }
+}

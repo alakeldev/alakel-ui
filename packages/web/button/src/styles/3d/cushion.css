@@ -1,0 +1,12 @@
+.alakel-button[data-variant="cushion"] {
+  --alakel-button-radius: 999px;
+  --alakel-button-press-distance: 3px;
+
+  border-color: color-mix(in srgb, var(--alakel-button-fill), black 15%);
+  background: radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 13%), transparent 70%), linear-gradient(170deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+  box-shadow: inset 0 3px 4px rgb(255 255 255 / 25%), inset 0 -5px 7px rgb(0 0 0 / 23%), 0 4px 0 var(--alakel-button-3d-edge), 0 7px 10px rgb(0 0 0 / 18%);
+}
+
+.alakel-button[data-variant="cushion"]:active:not(:disabled) {
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / 24%), 0 1px 0 var(--alakel-button-3d-edge);
+}

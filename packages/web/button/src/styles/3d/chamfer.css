@@ -1,0 +1,41 @@
+.alakel-button[data-variant="chamfer"] {
+  --alakel-button-3d-cut: 0.65rem;
+
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.alakel-button[data-variant="chamfer"]::before,
+.alakel-button[data-variant="chamfer"]::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(
+    var(--alakel-button-3d-cut) 0,
+    calc(100% - var(--alakel-button-3d-cut)) 0,
+    100% var(--alakel-button-3d-cut),
+    100% calc(100% - var(--alakel-button-3d-cut)),
+    calc(100% - var(--alakel-button-3d-cut)) 100%,
+    var(--alakel-button-3d-cut) 100%,
+    0 calc(100% - var(--alakel-button-3d-cut)),
+    0 var(--alakel-button-3d-cut)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.alakel-button[data-variant="chamfer"]::before {
+  inset: 0 -1px -3px;
+  background: linear-gradient(135deg, var(--alakel-button-3d-glint), var(--alakel-button-3d-edge) 48%, var(--alakel-button-accent) 70%, var(--alakel-button-3d-edge));
+}
+
+.alakel-button[data-variant="chamfer"]::after {
+  --alakel-button-3d-cut: 0.5rem;
+
+  inset: 2px 1px 1px;
+  background: linear-gradient(155deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom));
+}
+
+.alakel-button[data-variant="chamfer"]:active:not(:disabled) {
+  box-shadow: none;
+}

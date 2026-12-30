@@ -1,0 +1,15 @@
+.alakel-button[data-variant="aurora"] {
+  --alakel-button-radius: 999px;
+
+  border: 3px solid transparent;
+  background:
+    linear-gradient(145deg, var(--alakel-button-3d-top), var(--alakel-button-3d-bottom)) padding-box,
+    linear-gradient(110deg, #cab2fa, var(--alakel-button-3d-glint) 35%, var(--alakel-button-accent) 60%, #8fe6dc) border-box;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 32%), 0 2px 0 var(--alakel-button-3d-edge), 0 4px 10px color-mix(in srgb, var(--alakel-button-accent), transparent 45%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .alakel-button[data-variant="aurora"]:hover:not(:disabled) {
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), -3px 1px 10px rgb(186 148 246 / 38%), 3px 1px 10px rgb(122 231 216 / 38%);
+  }
+}

@@ -1,0 +1,3 @@
+.alakel-button[data-variant="rail"] {
+  border-block-end: 4px solid var(--alakel-button-accent);
+}

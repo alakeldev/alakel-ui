@@ -7,6 +7,7 @@ export default defineMain({
   framework: "@storybook/react-vite",
   async viteFinal(config) {
     return mergeConfig(config, {
+      build: { cssMinify: false },
       resolve: {
         dedupe: ["react", "react-dom"],
       },

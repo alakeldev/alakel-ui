@@ -1,7 +1,6 @@
-import { extrude, faceTransform, iconCamera, type Mesh } from "./geometry";
+import { extrude, faceTransform, type Mesh } from "./geometry";
 import { type Material, type ObjectModel, objectModels } from "./models";
 import { type Icon3DName, iconShapes } from "./shapes";
-import type { View } from "./usePerspective";
 
 type Surface = {
   path: string;
@@ -10,18 +9,15 @@ type Surface = {
   transform: string;
 };
 
-const cache = new Map<Icon3DName, Map<string, Surface[]>>();
+const cache = new Map<Icon3DName, Surface[]>();
 
-export function surfacesFor(name: Icon3DName, view: View): Surface[] {
-  const key = `${view.x}/${view.y}`;
-  const frames = cache.get(name) ?? new Map<string, Surface[]>();
-  const cached = frames.get(key);
+export function surfacesFor(name: Icon3DName): Surface[] {
+  const cached = cache.get(name);
   if (cached) return cached;
-  const camera = iconCamera(view.x, view.y);
   const shape = iconShapes[name];
   const model: ObjectModel = objectModels[name];
   const path = shape.path;
-  const body = extrude(path, model.depth, model.bevel, 0, camera);
+  const body = extrude(path, model.depth, model.bevel);
   const surfaces: Surface[] = [
     {
       path,
@@ -35,20 +31,15 @@ export function surfacesFor(name: Icon3DName, view: View): Surface[] {
     const depth = layer.depth ?? raise;
     const mesh =
       depth > 0.15
-        ? extrude(layer.path, depth, layer.bevel ?? 0.15, -raise, camera)
+        ? extrude(layer.path, depth, layer.bevel ?? 0.15, -raise)
         : null;
     surfaces.push({
       path: layer.path,
       material: layer.material,
       mesh,
-      transform: mesh?.frontTransform ?? faceTransform(-raise, camera),
+      transform: mesh?.frontTransform ?? faceTransform(-raise),
     });
   }
-  if (frames.size >= 16) {
-    const oldest = frames.keys().next().value;
-    if (oldest !== undefined) frames.delete(oldest);
-  }
-  frames.set(key, surfaces);
-  cache.set(name, frames);
+  cache.set(name, surfaces);
   return surfaces;
 }

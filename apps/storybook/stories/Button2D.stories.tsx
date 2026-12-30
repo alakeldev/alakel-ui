@@ -36,7 +36,6 @@ export const Slate = meta.story({
     variant: "slate",
     palette: "ink",
     children: "Save changes",
-    iconMotion: false,
     startIcon: "Save",
     endIcon: "X",
   },

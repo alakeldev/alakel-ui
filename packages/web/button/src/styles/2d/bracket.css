@@ -1,6 +1,4 @@
 .alakel-button[data-variant="bracket"] {
-  --alakel-button-icon-hover-x: 2px;
-
   padding-inline: calc(var(--alakel-button-padding-inline) + 0.375rem);
 }
 

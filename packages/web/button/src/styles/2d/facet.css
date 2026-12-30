@@ -45,10 +45,6 @@
   transition: background-color var(--alakel-button-duration) ease;
 }
 
-.alakel-button[data-variant="facet"] .alakel-button-end-icon {
-  --alakel-button-icon-hover-x: 3px;
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .alakel-button[data-variant="facet"] .alakel-button-label::before {
     --alakel-button-facet-direction: calc(-1 * var(--alakel-button-inline-sign));

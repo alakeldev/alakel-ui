@@ -1,76 +1,6 @@
-.alakel-button-icon:has([data-alakel-direction="left"]) {
-  --alakel-button-inline-sign: -1;
-}
-
-.alakel-button-icon:has([data-alakel-direction="right"]) {
-  --alakel-button-inline-sign: 1;
-}
-
 @media (hover: hover) {
   .alakel-button:hover:not(:disabled) {
     --alakel-button-current-background: var(--alakel-button-hover-background);
-  }
-
-  .alakel-button[data-dimension="2d"]:hover:not(:disabled, [data-icon-motion="false"])
-    .alakel-button-icon {
-    transform: translate(
-      calc(
-        var(--alakel-button-icon-hover-x) * var(--alakel-button-inline-sign) *
-        var(--alakel-button-motion-scale)
-      ),
-      calc(var(--alakel-button-icon-hover-y) * var(--alakel-button-motion-scale))
-    );
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .alakel-button[data-dimension="3d"] {
-    --alakel-button-icon-tilt-y: 10deg;
-    --alakel-button-icon-tilt-x: 6deg;
-    --alakel-button-icon-travel-x: 3px;
-    --alakel-button-icon-travel-y: 1px;
-  }
-
-  .alakel-button[data-icon-motion-profile="mechanical"] {
-    --alakel-button-icon-tilt-y: 7deg;
-    --alakel-button-icon-tilt-x: 4deg;
-    --alakel-button-icon-travel-x: 1.5px;
-    --alakel-button-icon-travel-y: 0.6px;
-  }
-
-  .alakel-button[data-icon-motion-profile="soft"] {
-    --alakel-button-icon-tilt-y: 13deg;
-    --alakel-button-icon-tilt-x: 8deg;
-    --alakel-button-icon-travel-x: 3.5px;
-    --alakel-button-icon-travel-y: 1.25px;
-  }
-
-  .alakel-button[data-dimension="3d"] .alakel-button-icon > [data-alakel-icon3d] {
-    transition: scale 180ms ease-out;
-  }
-
-  .alakel-button[data-dimension="3d"]:not(:disabled, [data-icon-motion="false"]) .alakel-button-icon > [data-alakel-icon3d] {
-    translate:
-      calc(var(--alakel-icon-view-x, 0) * var(--alakel-button-icon-travel-x))
-      calc(var(--alakel-icon-view-y, 0) * var(--alakel-button-icon-travel-y));
-  }
-
-  .alakel-button[data-dimension="3d"]:hover:not(:disabled, [data-icon-motion="false"]) .alakel-button-icon > [data-alakel-icon3d] {
-    scale: var(--alakel-button-icon-hover-scale, 1.035);
-  }
-
-  .alakel-button[data-dimension="3d"] .alakel-button-icon > :not([data-alakel-icon3d]) {
-    transform-origin: center;
-    transition: transform 170ms cubic-bezier(0.2, 0.75, 0.3, 1);
-  }
-
-  .alakel-button[data-dimension="3d"]:hover:not(:disabled, [data-icon-motion="false"]) .alakel-button-icon > :not([data-alakel-icon3d]) {
-    transform:
-      perspective(160px)
-      translateX(calc(var(--alakel-button-pointer-x, 0) * var(--alakel-button-icon-travel-x)))
-      translateY(calc(var(--alakel-button-pointer-y, 0) * var(--alakel-button-icon-travel-y)))
-      rotateY(calc(var(--alakel-button-pointer-x, 0) * var(--alakel-button-icon-tilt-y)))
-      rotateX(calc(var(--alakel-button-pointer-y, 0) * var(--alakel-button-icon-tilt-x) * -1));
   }
 }
 
@@ -86,18 +16,5 @@
   .alakel-button {
     --alakel-button-duration: 0ms;
     --alakel-button-motion-scale: 0;
-  }
-}
-
-@keyframes alakel-button-ripple {
-  0% {
-    opacity: 0.72;
-    transform: scale(1);
-  }
-
-  75%,
-  100% {
-    opacity: 0;
-    transform: scale(1.55);
   }
 }

@@ -206,51 +206,27 @@ function inside(point: Point, contour: Contour): boolean {
   return result;
 }
 
-export function iconCamera(x = 0, y = 0) {
-  const yaw = (x * 20 * Math.PI) / 180;
-  const pitch = ((22 - y * 8) * Math.PI) / 180;
-  const horizontalX = 0.88 * Math.cos(yaw);
-  const horizontalY = 0.94 * Math.sin(pitch) * Math.sin(yaw);
-  const verticalY = 0.94 * Math.cos(pitch);
-  const depthX = -0.88 * Math.sin(yaw);
-  const depthY = 0.94 * Math.sin(pitch) * Math.cos(yaw);
-  const horizon = Math.atan2(horizontalY, horizontalX);
-  const cos = Math.cos(horizon);
-  const sin = Math.sin(horizon);
-  const a = Math.hypot(horizontalX, horizontalY);
-  const b = 0;
-  const c = verticalY * sin;
-  const d = verticalY * cos;
-  const zx = depthX * cos + depthY * sin;
-  const zy = -depthX * sin + depthY * cos;
-  return {
-    a,
-    b,
-    c,
-    d,
-    e: 12 - (a + c) * 12 - zx * 1.25,
-    f: 12 - d * 12 - zy * 1.25,
-    zx,
-    zy,
-  };
-}
+const pitch = (22 * Math.PI) / 180;
+const width = 0.88;
+const height = 0.94 * Math.cos(pitch);
+const depth = 0.94 * Math.sin(pitch);
+const offsetX = 12 - width * 12;
+const offsetY = 12 - height * 12 - depth * 1.25;
 
-type Camera = ReturnType<typeof iconCamera>;
-const studioCamera = iconCamera();
-const project = ([x, y, z]: Point3, camera: Camera): Point => [
-  camera.a * x + camera.c * y + camera.e + camera.zx * z,
-  camera.b * x + camera.d * y + camera.f + camera.zy * z,
+const project = ([x, y, z]: Point3): Point => [
+  width * x + offsetX,
+  height * y + offsetY + depth * z,
 ];
 
-export function faceTransform(z = 0, camera = studioCamera) {
-  return `matrix(${camera.a} ${camera.b} ${camera.c} ${camera.d} ${camera.e + camera.zx * z} ${camera.f + camera.zy * z})`;
+export function faceTransform(z = 0) {
+  return `matrix(${width} 0 0 ${height} ${offsetX} ${offsetY + depth * z})`;
 }
 
 const p3 = (p: Point, z: number): Point3 => [p[0], p[1], z];
-const polygon = (vertices: Point3[], camera: Camera) =>
+const polygon = (vertices: Point3[]) =>
   `M${vertices
     .map((p) =>
-      project(p, camera)
+      project(p)
         .map((n) => n.toFixed(2))
         .join(" "),
     )
@@ -293,7 +269,6 @@ export interface Mesh {
 
 type Face = { tone: number; vertices: Point3[] };
 type Solid = { walls: (Face & { normal: Point })[]; bevels: Face[] };
-const solids = new Map<string, Solid>();
 
 function prepareSolid(
   path: string,
@@ -301,9 +276,6 @@ function prepareSolid(
   bevelWidth: number,
   zOffset: number,
 ): Solid {
-  const key = `${depth}/${bevelWidth}/${zOffset}/${path}`;
-  const cached = solids.get(key);
-  if (cached) return cached;
   const contours = sampleContours(path);
   const walls: Solid["walls"] = [];
   const bevels: Solid["bevels"] = [];
@@ -369,9 +341,7 @@ function prepareSolid(
     }
   }
 
-  const solid = { walls, bevels };
-  solids.set(key, solid);
-  return solid;
+  return { walls, bevels };
 }
 
 export function extrude(
@@ -379,23 +349,18 @@ export function extrude(
   depth: number,
   bevelWidth = 0.52,
   zOffset = 0,
-  camera = studioCamera,
 ): Mesh {
   const solid = prepareSolid(path, depth, bevelWidth, zOffset);
-  const determinant = camera.a * camera.d - camera.b * camera.c;
-  const backX = (camera.d * camera.zx - camera.c * camera.zy) / determinant;
-  const backY = (camera.a * camera.zy - camera.b * camera.zx) / determinant;
   const wall = Array.from({ length: 7 }, () => "");
   const bevel = Array.from({ length: 7 }, () => "");
   for (const { tone, normal, vertices } of solid.walls) {
-    if (normal[0] * backX + normal[1] * backY > 0)
-      wall[tone] = (wall[tone] ?? "") + polygon(vertices, camera);
+    if (normal[1] > 0) wall[tone] = (wall[tone] ?? "") + polygon(vertices);
   }
   for (const { tone, vertices } of solid.bevels)
-    bevel[tone] = (bevel[tone] ?? "") + polygon(vertices, camera);
+    bevel[tone] = (bevel[tone] ?? "") + polygon(vertices);
   return {
     wall: wall.map((path, tone) => ({ path, tone })),
     bevel: bevel.map((path, tone) => ({ path, tone })),
-    frontTransform: faceTransform(zOffset, camera),
+    frontTransform: faceTransform(zOffset),
   };
 }

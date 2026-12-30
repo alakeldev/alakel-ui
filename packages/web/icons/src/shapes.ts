@@ -2,7 +2,6 @@ import { arcBand, capsule, circle, rect, roundedPolygon } from "./primitives";
 
 type IconShape = {
   path: string;
-  direction?: "left" | "right";
 };
 const join = (...paths: string[]) => paths.join(" ");
 const arrow = (direction: "left" | "right" | "up" | "down") => {
@@ -131,12 +130,12 @@ export const iconShapes = {
     path: join(circle(5, 12, 2.45), circle(12, 12, 2.45), circle(19, 12, 2.45)),
   },
   search: { path: join(searchBody, circle(9.7, 9.8, 4.5)) },
-  arrowLeft: { path: arrow("left"), direction: "left" },
-  arrowRight: { path: arrow("right"), direction: "right" },
+  arrowLeft: { path: arrow("left") },
+  arrowRight: { path: arrow("right") },
   arrowUp: { path: arrow("up") },
   arrowDown: { path: arrow("down") },
-  chevronLeft: { path: chevron(true), direction: "left" },
-  chevronRight: { path: chevron(false), direction: "right" },
+  chevronLeft: { path: chevron(true) },
+  chevronRight: { path: chevron(false) },
   location: {
     path: "M12 2.4a7.9 7.9 0 0 1 7.9 7.9c0 3.9-3.7 7.6-7.2 11.1a1 1 0 0 1-1.4 0C7.8 17.9 4.1 14.2 4.1 10.3A7.9 7.9 0 0 1 12 2.4Z",
   },
@@ -657,7 +656,6 @@ export const iconShapes = {
         0.5,
       ),
     ),
-    direction: "right",
   },
   expand: {
     path: join(

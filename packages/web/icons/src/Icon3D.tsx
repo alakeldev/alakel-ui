@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  type CSSProperties,
-  type SVGProps,
-  useId,
-  useImperativeHandle,
-} from "react";
+import { type SVGProps, useId } from "react";
 import {
   bevelShade,
   frontFill,
@@ -14,8 +9,7 @@ import {
   wallShade,
 } from "./materials";
 import { surfacesFor } from "./projection";
-import { type Icon3DName, iconShapes } from "./shapes";
-import { usePerspective } from "./usePerspective";
+import type { Icon3DName } from "./shapes";
 
 export interface Icon3DProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: Icon3DName;
@@ -30,16 +24,9 @@ export function Icon3D({
   ref,
   ...props
 }: Icon3DProps) {
-  const shape: { path: string; direction?: "left" | "right" } =
-    iconShapes[name];
   const id = useId();
   const labeled = Boolean(props["aria-label"] || props["aria-labelledby"]);
-  const { svgRef, view } = usePerspective();
-  useImperativeHandle(ref, () => {
-    if (!svgRef.current) throw new Error("Icon is not mounted");
-    return svgRef.current;
-  }, [svgRef]);
-  const surfaces = surfacesFor(name, view);
+  const surfaces = surfacesFor(name);
 
   return (
     <svg
@@ -49,18 +36,9 @@ export function Icon3D({
       aria-hidden={labeled ? undefined : true}
       role="img"
       aria-label={props["aria-label"] ?? name}
-      data-alakel-direction={shape.direction}
       {...props}
-      style={
-        {
-          ...props.style,
-          "--alakel-icon-view-x": view.x,
-          "--alakel-icon-view-y": view.y,
-        } as CSSProperties
-      }
-      ref={svgRef}
+      ref={ref}
       data-alakel-icon3d=""
-      data-alakel-camera={`${view.x}/${view.y}`}
     >
       <IconMaterials id={id} accent={accent} name={name} />
       <g fillRule="evenodd" strokeLinejoin="round">

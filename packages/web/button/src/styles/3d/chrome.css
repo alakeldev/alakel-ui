@@ -10,7 +10,6 @@
 
 .alakel-button[data-variant="chrome"] .alakel-button-start-icon {
   --alakel-icon-mark: #e6ecf2;
-  --alakel-button-icon-hover-x: 2px;
 
   padding: 0.12rem;
   color: #172033;

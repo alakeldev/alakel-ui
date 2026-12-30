@@ -1,7 +1,6 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { getIconMotionProfile, pointerMotionHandlers } from "./pointerMotion";
 import "./styles/index.css";
 
 export const button2DVariants = [
@@ -75,7 +74,6 @@ export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   size?: ButtonSize;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
-  iconMotion?: boolean;
 }
 
 export function Button({
@@ -86,26 +84,10 @@ export function Button({
   className,
   startIcon,
   endIcon,
-  iconMotion = true,
   children,
-  onPointerEnter,
-  onPointerMove,
-  onPointerLeave,
-  onPointerCancel,
   ...props
 }: ButtonProps) {
   const is3D = !flatVariants.has(variant);
-  const motionProfile = is3D ? getIconMotionProfile(variant) : undefined;
-  const handlers = pointerMotionHandlers(
-    motionProfile,
-    iconMotion && Boolean(startIcon || endIcon),
-    {
-      onPointerEnter,
-      onPointerMove,
-      onPointerLeave,
-      onPointerCancel,
-    },
-  );
 
   return (
     <button
@@ -116,9 +98,6 @@ export function Button({
       data-dimension={is3D ? "3d" : "2d"}
       data-palette={palette}
       data-size={size}
-      data-icon-motion={iconMotion}
-      data-icon-motion-profile={motionProfile}
-      {...handlers}
     >
       <ButtonIcon position="start">{startIcon}</ButtonIcon>
       <span className="alakel-button-label">

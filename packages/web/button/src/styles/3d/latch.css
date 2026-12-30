@@ -39,9 +39,6 @@
 
 .alakel-button[data-variant="latch"] .alakel-button-start-icon {
   --alakel-icon-mark: var(--alakel-button-accent);
-  --alakel-button-icon-travel-x: 0.5px;
-  --alakel-button-icon-travel-y: 0.25px;
-  --alakel-button-icon-hover-scale: 1;
 
   box-sizing: border-box;
   inline-size: calc(var(--alakel-button-icon-size) + 0.22rem);

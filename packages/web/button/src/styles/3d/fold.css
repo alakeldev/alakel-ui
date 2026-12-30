@@ -37,10 +37,6 @@
   transform: scaleX(-1);
 }
 
-.alakel-button[data-variant="fold"] .alakel-button-end-icon {
-  --alakel-button-icon-hover-x: 3px;
-}
-
 .alakel-button[data-variant="fold"]:hover:not(:disabled)::after {
   opacity: 0.72;
 }

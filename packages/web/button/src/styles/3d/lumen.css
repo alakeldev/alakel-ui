@@ -10,7 +10,6 @@
   color: var(--alakel-button-on-accent);
 
   --alakel-icon-mark: var(--alakel-button-accent);
-  --alakel-button-icon-hover-y: -2px;
 
   padding: 0.15rem;
   border-radius: 50%;

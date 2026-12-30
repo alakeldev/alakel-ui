@@ -30,8 +30,8 @@ export const flatIcons = {
   CircleDot: <CircleDot />,
   Radio: <Radio />,
   Plug: <Plug />,
-  ArrowLeft: <ArrowLeft data-alakel-direction="left" />,
-  ArrowRight: <ArrowRight data-alakel-direction="right" />,
+  ArrowLeft: <ArrowLeft />,
+  ArrowRight: <ArrowRight />,
   Check: <Check />,
   Plus: <Plus />,
   X: <X />,
@@ -51,7 +51,6 @@ export const buttonArgs = {
   disabled: false,
   startIcon: "None",
   endIcon: "None",
-  iconMotion: true,
 } satisfies ButtonProps;
 
 export const buttonArgTypes = {
@@ -62,7 +61,6 @@ export const buttonArgTypes = {
   size: { control: "select" as const, options: [...buttonSizes] },
   children: { control: "text" as const },
   disabled: { control: "boolean" as const },
-  iconMotion: { control: "boolean" as const },
 };
 
 export function ButtonVariantGallery<T extends ButtonVariant>({
@@ -109,7 +107,6 @@ export function ButtonVariantGallery<T extends ButtonVariant>({
               {...example}
               palette={args.palette ?? example.palette ?? "ink"}
               size={args.size ?? "md"}
-              iconMotion={args.iconMotion ?? true}
               disabled={args.disabled ?? false}
               startIcon={resolveIcon(example.startIcon)}
               endIcon={resolveIcon(example.endIcon)}

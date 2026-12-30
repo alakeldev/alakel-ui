@@ -45,7 +45,6 @@ export const Inset = meta.story({
     palette: "sky",
     children: "Send message",
     startIcon: "Mail3D",
-    iconMotion: true,
   },
 });
 
@@ -55,7 +54,6 @@ export const Chamfer = meta.story({
     palette: "ink",
     children: "Send message",
     startIcon: "Send3D",
-    iconMotion: true,
   },
 });
 
@@ -65,7 +63,6 @@ export const Latch = meta.story({
     palette: "oat",
     children: "Save",
     startIcon: "Save3D",
-    iconMotion: true,
   },
 });
 
@@ -75,7 +72,6 @@ export const Fold = meta.story({
     palette: "plum",
     children: "Submit",
     endIcon: "ArrowRight3D",
-    iconMotion: true,
   },
 });
 
@@ -85,7 +81,6 @@ export const Lumen = meta.story({
     palette: "alloy",
     children: "Send",
     startIcon: "Mail3D",
-    iconMotion: true,
   },
 });
 
@@ -95,7 +90,6 @@ export const Tide = meta.story({
     palette: "mint",
     children: "Explore",
     startIcon: "Zoom3D",
-    iconMotion: true,
   },
 });
 
@@ -105,7 +99,6 @@ export const Pebble = meta.story({
     palette: "plum",
     children: "Save",
     startIcon: "Bookmark3D",
-    iconMotion: true,
   },
 });
 
@@ -115,7 +108,6 @@ export const Halo = meta.story({
     palette: "garden",
     children: "Launch",
     startIcon: "Rocket3D",
-    iconMotion: true,
   },
 });
 
@@ -125,7 +117,6 @@ export const Opal = meta.story({
     palette: "alloy",
     children: "Send",
     startIcon: "Mail3D",
-    iconMotion: true,
   },
 });
 
@@ -135,7 +126,6 @@ export const Groove = meta.story({
     palette: "ink",
     children: "Sync",
     startIcon: "Refresh3D",
-    iconMotion: true,
   },
 });
 
@@ -145,7 +135,6 @@ export const Molten = meta.story({
     palette: "oat",
     children: "Play",
     startIcon: "Play3D",
-    iconMotion: true,
   },
 });
 
@@ -155,7 +144,6 @@ export const Bloom = meta.story({
     palette: "garden",
     children: "Add",
     startIcon: "Plus3D",
-    iconMotion: true,
   },
 });
 
@@ -165,7 +153,6 @@ export const Aurora = meta.story({
     palette: "plum",
     children: "Launch",
     startIcon: "Rocket3D",
-    iconMotion: true,
   },
 });
 
@@ -175,7 +162,6 @@ export const Onyx = meta.story({
     palette: "sky",
     children: "Confirm",
     startIcon: "Check3D",
-    iconMotion: true,
   },
 });
 
@@ -185,7 +171,6 @@ export const Cushion = meta.story({
     palette: "sky",
     children: "Upload",
     startIcon: "Upload3D",
-    iconMotion: true,
   },
 });
 
@@ -195,7 +180,6 @@ export const Chrome = meta.story({
     palette: "sky",
     children: "Open",
     startIcon: "ArrowRight3D",
-    iconMotion: true,
   },
 });
 
@@ -205,7 +189,6 @@ export const Crystal = meta.story({
     palette: "ice",
     children: "Explore",
     startIcon: "Gem3D",
-    iconMotion: true,
   },
 });
 
@@ -246,7 +229,7 @@ export const VariantCollection = meta.story({
 
 export const IconCollection = meta.story({
   parameters: { controls: { exclude: ["children", "startIcon", "endIcon"] } },
-  args: { variant: "inset", palette: "sky", iconMotion: true },
+  args: { variant: "inset", palette: "sky" },
   render: ({
     children: _children,
     startIcon: _startIcon,

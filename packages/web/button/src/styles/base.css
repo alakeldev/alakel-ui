@@ -13,8 +13,6 @@
   --alakel-button-active-background: color-mix(in oklab, var(--alakel-button-fill), var(--alakel-button-on-fill) 13%);
   --alakel-button-current-background: var(--alakel-button-rest-background);
   --alakel-button-text-color: var(--alakel-button-on-fill);
-  --alakel-button-icon-hover-x: 0px;
-  --alakel-button-icon-hover-y: 0px;
   --alakel-button-press-distance: 1px;
   --alakel-button-inline-sign: 1;
 

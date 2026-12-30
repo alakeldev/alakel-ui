@@ -7,8 +7,6 @@
 }
 
 .alakel-button[data-variant="bloom"] .alakel-button-start-icon {
-  --alakel-button-icon-hover-y: 1px;
-
   padding: 0.25rem;
   border-radius: 40%;
   background: color-mix(in srgb, var(--alakel-button-fill), black 12%);

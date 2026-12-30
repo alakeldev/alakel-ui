@@ -1,5 +1,3 @@
 .alakel-button[data-variant="rail"] {
-  --alakel-button-icon-hover-x: 3px;
-
   border-block-end: 4px solid var(--alakel-button-accent);
 }

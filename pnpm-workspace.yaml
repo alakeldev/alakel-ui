@@ -4,3 +4,6 @@ packages:
   - packages/native/*
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@alakel/button@0.1.0'
+  - '@alakel/icons@0.1.0'

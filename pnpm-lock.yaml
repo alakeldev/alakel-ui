@@ -204,11 +204,11 @@ importers:
   apps/storybook:
     dependencies:
       '@alakel/button':
-        specifier: workspace:*
-        version: link:../../packages/web/button
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
       '@alakel/icons':
-        specifier: workspace:*
-        version: link:../../packages/web/icons
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -263,6 +263,16 @@ importers:
         version: 19.3.1
 
 packages:
+
+  '@alakel/button@0.1.0':
+    resolution: {integrity: sha512-d7udKslC0duTI1JJT8HVIuAIaA3GOlDF5eVtipbZx4Np9zEarNkcj3fGIk17PNaZgiwvKhKCsy7dOSZrpibbUg==}
+    peerDependencies:
+      react: ^19.3.1
+
+  '@alakel/icons@0.1.0':
+    resolution: {integrity: sha512-cmvWM1Zebf9D6hO+QtwCvr+dPZ2Hw6a2cd0fFwVaxnK1nNO9ONRnyrKHziJEXRqzZeC9ZoRcFvuWHd2KmbtYmg==}
+    peerDependencies:
+      react: ^19.3.1
 
   '@biomejs/biome@2.6.12':
     resolution: {integrity: sha512-gOBoblH1yDwGDBlg0uk8lc+Gwynfcj38FzUljRRR+6bG8m+ehK+FjRf3NbrcwRR90v3/4lBs09/Whmfzx+viRA==}
@@ -1572,6 +1582,14 @@ packages:
     hasBin: true
 
 snapshots:
+
+  '@alakel/button@0.1.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+
+  '@alakel/icons@0.1.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@biomejs/biome@2.6.12':
     optionalDependencies:

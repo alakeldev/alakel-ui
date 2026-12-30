@@ -7,14 +7,13 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build-packages": "pnpm --filter @alakel/button --filter @alakel/icons build",
-    "storybook": "pnpm run build-packages && storybook dev -p 6006",
-    "build-storybook": "pnpm run build-packages && storybook build",
-    "tsc:check": "pnpm run build-packages && tsc --noEmit"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "tsc:check": "tsc --noEmit"
   },
   "dependencies": {
-    "@alakel/button": "workspace:*",
-    "@alakel/icons": "workspace:*",
+    "@alakel/button": "0.1.0",
+    "@alakel/icons": "0.1.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -23,8 +23,8 @@
   },
   "scripts": {
     "tsc:check": "tsc --noEmit",
-    "build": "node ../../../scripts/build-web-package.mjs",
-    "prepack": "npm run build"
+    "build": "rm -rf dist && tsc && cp -R src/styles dist && printf 'export {};\\n' > dist/styles.d.ts",
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
@@ -47,7 +47,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "**/*.css"

@@ -1,45 +1,47 @@
-# Alakel UI
+<p align="center">
+  <img src="apps/website/public/favicon.svg" alt="Alakel UI logo" width="72" height="72" />
+</p>
 
-An open-source UI component library for React and React Native, built with TypeScript. Alakel UI brings together reusable, accessible components and distinctive 2D and 3D designs, with an emphasis on simplicity and flexibility.
+<h1 align="center">Alakel UI</h1>
 
-[Website](https://ui.alakel.dev/) · [Web Storybook](https://web.ui.alakel.dev/) · [npm packages](https://www.npmjs.com/org/alakel)
+<p align="center">
+  Original, reusable UI components for React and React Native.
+</p>
 
-## Packages
+<p align="center">
+  <a href="https://ui.alakel.dev/">Website</a> ·
+  <a href="https://web.ui.alakel.dev/">Web Storybook</a> ·
+  <a href="https://www.npmjs.com/org/alakel">npm</a>
+</p>
 
-Each package is independently installable, so you can choose only the components your application needs.
+## About
 
-| Package | Description | Documentation |
-| --- | --- | --- |
-| [`@alakel/button`](https://www.npmjs.com/package/@alakel/button) | Customizable buttons with flat and dimensional variants. | [README](packages/web/button/README.md) |
-| [`@alakel/icons`](https://www.npmjs.com/package/@alakel/icons) | Original 3D SVG icons designed to work independently or alongside other components. | [README](packages/web/icons/README.md) |
-| [`@alakel/tooltip`](https://www.npmjs.com/package/@alakel/tooltip) | Accessible 2D and 3D tooltips with flexible positioning. | [README](packages/web/tooltip/README.md) |
+Alakel UI is a growing open-source component library built with TypeScript. It combines distinctive 2D and 3D design with accessible, customizable components and an independent package architecture.
 
-## Getting started
+Each package is designed to work on its own, giving developers the freedom to choose what fits their next web or mobile application. Explore the published packages on [npm](https://www.npmjs.com/org/alakel) and their individual documentation for installation, usage and API details.
 
-Install the components you need in your React application. For example:
+## Project structure
 
-```bash
-npm install @alakel/button
+```text
+apps/             Website and component documentation
+packages/
+  web/            React web components
+  native/         React Native components
 ```
 
-```tsx
-import "@alakel/button/styles.css";
-import { Button } from "@alakel/button";
-
-<Button variant="inset" palette="sky">Continue</Button>
-```
-
-Web packages support React 19 and include TypeScript declarations. See each package's README for its requirements, styling, API and usage examples.
+The repository uses pnpm workspaces, Storybook for component development and documentation, and Changesets for independent package releases.
 
 ## Development
 
-This repository is organized as a pnpm monorepo, with separate workspaces for web and native packages. Storybook is used to develop and document components in isolation, and Changesets manages package versions and releases.
-
 ```bash
 pnpm install --frozen-lockfile
-pnpm --filter @alakel/storybook storybook
 pnpm --filter @alakel/website dev
+pnpm --filter @alakel/storybook storybook
 ```
+
+## Contributing
+
+Feedback, bug reports and contributions are welcome. Open an [issue](https://github.com/alakeldev/alakel-ui/issues) to start a discussion, or star the repository if you find it useful.
 
 ## License
 

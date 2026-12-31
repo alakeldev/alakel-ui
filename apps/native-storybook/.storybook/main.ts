@@ -10,10 +10,14 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
   ],
+  storySorts: [
+    { order: ["Introduction", "Native Packages", "Getting Started"] },
+  ],
   framework: "@storybook/react-native-web-vite",
   viteFinal(config) {
     return {
       ...config,
+      build: { ...config.build, cssMinify: false },
       optimizeDeps: {
         ...config.optimizeDeps,
         include: [

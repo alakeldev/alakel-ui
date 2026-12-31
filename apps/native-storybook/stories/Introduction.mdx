@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import logo from "../../home-page/public/favicon.svg";
+import "./Introduction.css";
+
+<Meta title="Introduction" />
+
+<div className="alakel-intro">
+  <header className="alakel-intro-hero">
+    <img src={logo} alt="Alakel UI logo" width={88} height={88} />
+    <span className="alakel-intro-eyebrow">Native Packages</span>
+    <h1>Alakel UI</h1>
+    <p>Original, reusable UI components for React Native applications, published as independent TypeScript packages.</p>
+    <nav className="alakel-intro-links" aria-label="Project links">
+      <a href="https://ui.alakel.dev/">Website</a>
+      <a href="https://github.com/alakeldev/alakel-ui">GitHub</a>
+      <a href="https://www.npmjs.com/org/alakel">npm</a>
+    </nav>
+  </header>
+  <p className="alakel-intro-summary">Explore the native packages, learn how to integrate them, and experiment with interactive examples for mobile development.</p>
+  <div className="alakel-intro-guides">
+    <section>
+      <h2>Get started</h2>
+      <p>Choose a package from the sidebar for installation, imports, usage examples, and its public API. Install only the packages your React Native application needs.</p>
+    </section>
+    <section>
+      <h2>Explore the playground</h2>
+      <p>Select a story to explore its variants and behavior on the web or on a device. Adjust properties in Controls and switch between system, light, and dark modes using the Theme toolbar.</p>
+    </section>
+  </div>
+</div>

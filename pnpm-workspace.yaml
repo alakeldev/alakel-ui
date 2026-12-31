@@ -8,3 +8,4 @@ minimumReleaseAgeExclude:
   - '@alakel/button@0.1.1'
   - '@alakel/icons@0.1.1'
   - '@alakel/tooltip@0.1.0'
+  - '@alakel/native-button@0.1.0'

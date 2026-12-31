@@ -232,8 +232,8 @@ importers:
   apps/native-storybook:
     dependencies:
       '@alakel/native-button':
-        specifier: workspace:*
-        version: link:../../packages/native/button
+        specifier: 0.1.0
+        version: 0.1.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@gorhom/bottom-sheet':
         specifier: ^5.2.14
         version: 5.2.14(c582ff0aecc39522b766bf125e6f2afa)
@@ -450,6 +450,12 @@ packages:
     resolution: {integrity: sha512-+UbCMXIln9iNw7+aFaDUu3zUTD5U77RnBqxlhFx0g0/v378MxecwsozAwppL6PO2hIEpoVtyyPy4UgojqI00Iw==}
     peerDependencies:
       react: ^19.3.1
+
+  '@alakel/native-button@0.1.0':
+    resolution: {integrity: sha512-VBjsPeGSOHE2hUEGHsUM1xhwcy/3kf5xoX1laVX9jRPNNDMKPSkfwHQI3LAzy4/odek7HMq/6qGd2lL+22DSMA==}
+    peerDependencies:
+      react: ^19.3.0
+      react-native: ^0.88.2
 
   '@alakel/tooltip@0.1.0':
     resolution: {integrity: sha512-Rz0Bs+apWvEW9sqkE+Qf+uBg42sc8yBMOMtOmq/6j/7r79VkJ8CZbpijfktbeDUcSsDhWZcR7YEamnBcFecv9g==}
@@ -4624,6 +4630,11 @@ snapshots:
   '@alakel/icons@0.1.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
+
+  '@alakel/native-button@0.1.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1)
 
   '@alakel/tooltip@0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

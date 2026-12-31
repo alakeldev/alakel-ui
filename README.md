@@ -38,7 +38,6 @@ The repository uses pnpm workspaces, Storybook for component development and doc
 pnpm install --frozen-lockfile
 pnpm --filter @alakel/home-page dev
 pnpm --filter @alakel/web-storybook storybook
-pnpm --filter @alakel/native-button build
 pnpm --filter @alakel/native-storybook storybook
 ```
 

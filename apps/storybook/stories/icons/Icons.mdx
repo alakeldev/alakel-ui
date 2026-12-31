@@ -1,0 +1,49 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Web Packages/Icons" name="Documentation" />
+
+# Icons
+
+Original dimensional React SVG icons that inherit surrounding colors and complement Alakel UI components. No additional stylesheet is required.
+
+## Installation
+
+```sh
+npm install @alakel/icons
+```
+
+Requires React 19.3.1 or later within React 19.
+
+## Usage
+
+```tsx
+import { Icon3D } from "@alakel/icons";
+
+<Icon3D name="mail" size={24} />
+```
+
+Icons also work with the Button package, installed separately:
+
+```tsx
+import "@alakel/button/styles.css";
+import { Button } from "@alakel/button";
+import { Icon3D } from "@alakel/icons";
+
+<Button variant="inset" palette="sky" startIcon={<Icon3D name="mail" />}>
+  Send mail
+</Button>
+```
+
+## API
+
+- `name`: a required icon name; use the collection to browse available options.
+- `size`: SVG width and height; defaults to `1em`.
+- `color`: base color, inherited by default.
+- `accent`: optional accent color; falls back to the button palette or current color.
+- Native SVG props and React 19 `ref` are supported.
+
+Icons are decorative by default. Give meaningful standalone icons an accessible name with `aria-label` or `aria-labelledby`.
+
+## Explore
+
+<a href="/?path=/story/web-icons-3d--collection" target="_top">Icon collection</a> · <a href="/?path=/story/web-icons-3d--playground" target="_top">Icon playground</a> · <a href="https://www.npmjs.com/package/@alakel/icons">npm package</a>

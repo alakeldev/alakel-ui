@@ -25,7 +25,8 @@ const iconControl = createIconControl({
 });
 
 const meta = preview.meta({
-  title: "Web/Button/3D",
+  title: "Web Packages/Button/3D",
+  id: "web-button-3d",
   component: Button,
   args: { ...buttonArgs, onClick: fn() },
   argTypes: {

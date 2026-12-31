@@ -1,9 +1,11 @@
+import addonDocs from "@storybook/addon-docs";
 import { definePreview } from "@storybook/react-vite";
+import { ThemedDocsContainer } from "./ThemedDocsContainer";
 import "@alakel/button/styles.css";
 import "@alakel/tooltip/styles.css";
 
 export default definePreview({
-  addons: [],
+  addons: [addonDocs()],
   globalTypes: {
     theme: {
       description: "Color scheme for the component preview",
@@ -44,6 +46,7 @@ export default definePreview({
   ],
   parameters: {
     layout: "fullscreen",
+    docs: { container: ThemedDocsContainer },
     backgrounds: { disable: true },
     controls: {
       matchers: {

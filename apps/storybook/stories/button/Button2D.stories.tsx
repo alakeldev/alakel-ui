@@ -17,7 +17,8 @@ import {
 const iconControl = createIconControl(flatIcons);
 
 const meta = preview.meta({
-  title: "Web/Button/2D",
+  title: "Web Packages/Button/2D",
+  id: "web-button-2d",
   component: Button,
   args: { ...buttonArgs, onClick: fn() },
   argTypes: {

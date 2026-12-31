@@ -1,0 +1,44 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Web Packages/Tooltip" name="Documentation" />
+
+# Tooltip
+
+A contextual description for an interactive element, with flat and dimensional designs and automatic positioning. Tooltips open on pointer hover or keyboard focus.
+
+## Installation
+
+```sh
+npm install @alakel/tooltip
+```
+
+Requires React and React DOM 19.3.1 or later within React 19. Floating UI is installed automatically as a runtime dependency.
+
+## Usage
+
+Import the stylesheet once in your application entry point or Next.js root layout. Wrap a single focusable trigger that forwards `aria-describedby` to its DOM element.
+
+```tsx
+import "@alakel/tooltip/styles.css";
+import { Tooltip } from "@alakel/tooltip";
+
+<Tooltip content="Open settings" variant="facet" dimension="3d" palette="sky">
+  <button type="button">Settings</button>
+</Tooltip>
+```
+
+## API
+
+- `content`: short, non-interactive text or React node (required).
+- `children`: one focusable React element (required).
+- `variant`: `slate`, `facet`, `ticket`, or `orbit`; defaults to `slate`.
+- `dimension`: `2d` or `3d`; defaults to `2d`.
+- `palette`: `ink`, `garden`, `alloy`, `sky`, `oat`, `mint`, `plum`, or `ice`; defaults to `ink`.
+- `placement`: `top`, `bottom`, `left`, `right`, or a corner (`top-left`, `top-right`, `bottom-left`, `bottom-right`); defaults to `top`.
+- `delay`: hover delay in milliseconds; defaults to `300`. Keyboard focus opens immediately.
+
+Use tooltips for supplementary information, not required instructions or interactive content. Escape dismisses an open tooltip. Don't rely on hover for information needed by touch users.
+
+## Explore
+
+<a href="/?path=/story/web-tooltip-2d--variant-collection" target="_top">2D variants</a> · <a href="/?path=/story/web-tooltip-3d--variant-collection" target="_top">3D variants</a> · <a href="/?path=/story/web-tooltip-3d--placements" target="_top">Placements</a> · <a href="https://www.npmjs.com/package/@alakel/tooltip">npm package</a>

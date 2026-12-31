@@ -2,11 +2,15 @@
 
 An original set of 77 dimensional React SVG icons. It uses no third-party icon assets, drawing libraries or WebGL context. The 24 × 24 design grid uses static beveled and side surfaces with consistent lighting. Colors inherit the surrounding button palette.
 
+[Browse the icon collection](https://web.ui.alakel.dev/?path=/story/web-icons-3d--collection) · [Try the playground](https://web.ui.alakel.dev/?path=/story/web-icons-3d--playground)
+
 ## Installation
 
 ```bash
 npm install @alakel/icons
 ```
+
+Requires React 19.3.1 or later within React 19.
 
 ## Usage
 
@@ -30,7 +34,16 @@ import { Icon3D } from "@alakel/icons";
 </Button>
 ```
 
-`Icon3D` also works independently with `name`, `size`, `color`, and `accent`. Icons are decorative by default; give meaningful standalone icons an accessible name with `aria-label` or `aria-labelledby`. The button does not depend on the icon package.
+## Props
+
+| Prop | Description | Default |
+| --- | --- | --- |
+| `name` | An icon name from the collection | Required |
+| `size` | SVG width and height (number or CSS length) | `1em` |
+| `color` | Base icon color | Inherited |
+| `accent` | Accent color | Button palette or current color |
+
+Native SVG props and React 19 `ref` are supported. Icons are decorative by default; give meaningful standalone icons an accessible name with `aria-label` or `aria-labelledby`. The package exports `Icon3D`, `Icon3DProps`, `Icon3DName`, `icon3DNames`, and `icon3DGroups`. The button does not depend on this package.
 
 ## Source guide
 
@@ -42,4 +55,8 @@ import { Icon3D } from "@alakel/icons";
 - `materials.tsx` — palette-aware face, rim, glass and display colors.
 - `Icon3D.tsx` — React SVG renderer and public component props.
 
-In Storybook, use **Web / Button / 3D / Icon Collection** to try all icons with a selected variant, palette and size, or **Web / Icons / 3D / Collection** to inspect the icon set directly.
+Explore the [Button and Icons collection](https://web.ui.alakel.dev/?path=/story/web-button-3d--icon-collection) to see icons with different button variants, palettes and sizes.
+
+## License
+
+[MIT](https://github.com/alakeldev/alakel-ui/blob/main/packages/web/icons/LICENSE)

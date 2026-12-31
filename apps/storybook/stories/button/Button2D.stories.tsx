@@ -5,7 +5,7 @@ import {
   button2DVariants,
 } from "@alakel/button";
 import { fn } from "storybook/test";
-import preview from "../.storybook/preview";
+import preview from "../../.storybook/preview";
 import {
   ButtonVariantGallery,
   buttonArgs,

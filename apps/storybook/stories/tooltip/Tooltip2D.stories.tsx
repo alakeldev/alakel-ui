@@ -1,6 +1,6 @@
 import { Button } from "@alakel/button";
 import { Tooltip } from "@alakel/tooltip";
-import preview from "../.storybook/preview";
+import preview from "../../.storybook/preview";
 import {
   TooltipExample,
   TooltipPlacementGallery,

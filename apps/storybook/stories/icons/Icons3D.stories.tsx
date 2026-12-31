@@ -1,5 +1,5 @@
 import { Icon3D, icon3DGroups, icon3DNames } from "@alakel/icons";
-import preview from "../.storybook/preview";
+import preview from "../../.storybook/preview";
 
 const meta = preview.meta({
   title: "Web/Icons/3D",

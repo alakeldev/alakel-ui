@@ -12,7 +12,6 @@ const variants = ["solid", "outline", "soft", "ghost"] as const;
 const meta = {
   title: "Native Packages/Button",
   component: Button,
-  tags: ["autodocs"],
   args: {
     children: "Continue",
     theme: "system",

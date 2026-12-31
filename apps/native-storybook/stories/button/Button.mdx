@@ -1,0 +1,46 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Native Packages/Button" name="Docs" />
+
+# Button
+
+A mobile-first React Native button with accessible press interactions, four flat variants, and light and dark styling.
+
+## Installation
+
+```sh
+npm install @alakel/native-button
+```
+
+Requires React 19.3 and React Native 0.88.2 or compatible versions within their declared peer dependency ranges.
+
+## Usage
+
+Import the component directly. No separate stylesheet is required.
+
+```tsx
+import { Button } from "@alakel/native-button";
+
+export function SaveButton() {
+  return (
+    <Button variant="soft" onPress={() => console.log("Saved")}>
+      Save changes
+    </Button>
+  );
+}
+```
+
+## API
+
+- `variant`: `solid`, `outline`, `soft`, or `ghost` (default: `solid`).
+- `size`: `sm`, `md`, or `lg` (default: `md`).
+- `theme`: `system`, `light`, or `dark` (default: `system`).
+- `startIcon`, `endIcon`: optional React nodes.
+- `disabled` and `loading`: prevent presses; loading also displays a native animated indicator.
+- Native Pressable props, including `onPress`, `accessibilityLabel`, and `style`.
+
+Use a descriptive text label for each action. The button exposes its disabled and busy states to assistive technology.
+
+## Explore
+
+<a href="/?path=/story/native-packages-button--variants" target="_top">Variant collection</a> · <a href="/?path=/story/native-packages-button--loading" target="_top">Loading state</a> · <a href="https://www.npmjs.com/package/@alakel/native-button">npm package</a>

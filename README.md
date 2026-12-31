@@ -1,11 +1,48 @@
-# Alakel UI
+<p align="center">
+  <img src="apps/website/public/favicon.svg" alt="Alakel UI logo" width="72" height="72" />
+</p>
 
-A design-driven UI library for building reusable, accessible, and customizable components for the web and React Native.
+<h1 align="center">Alakel UI</h1>
 
-## Vision
+<p align="center">
+  Original, reusable UI components for React and React Native.
+</p>
 
-Alakel UI aims to combine well-crafted components into expressive sections and complete page templates, with a focus on modularity, performance, accessibility, and distinctive design.
+<p align="center">
+  <a href="https://ui.alakel.dev/">Website</a> ·
+  <a href="https://web.ui.alakel.dev/">Web Storybook</a> ·
+  <a href="https://www.npmjs.com/org/alakel">npm</a>
+</p>
 
-## Development Status
+## About
 
-Currently being rebuilt from the ground up. Web components are the initial focus, with React Native support planned for a later stage.
+Alakel UI is a growing open-source component library built with TypeScript. It combines distinctive 2D and 3D design with accessible, customizable components and an independent package architecture.
+
+Each package is designed to work on its own, giving developers the freedom to choose what fits their next web or mobile application. Explore the published packages on [npm](https://www.npmjs.com/org/alakel) and their individual documentation for installation, usage and API details.
+
+## Project structure
+
+```text
+apps/             Website and component documentation
+packages/
+  web/            React web components
+  native/         React Native components
+```
+
+The repository uses pnpm workspaces, Storybook for component development and documentation, and Changesets for independent package releases.
+
+## Development
+
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter @alakel/website dev
+pnpm --filter @alakel/storybook storybook
+```
+
+## Contributing
+
+Feedback, bug reports and contributions are welcome. Open an [issue](https://github.com/alakeldev/alakel-ui/issues) to start a discussion, or star the repository if you find it useful.
+
+## License
+
+Alakel UI packages are released under the MIT license. See each package for its license and documentation.

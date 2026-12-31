@@ -47,7 +47,7 @@
     "storybook:ios": "cross-env STORYBOOK_ENABLED=true expo start --ios",
     "storybook:android": "cross-env STORYBOOK_ENABLED=true expo start --android",
     "storybook": "storybook dev -p 6008",
-    "build-storybook": "storybook build",
+    "build-storybook": "pnpm --filter @alakel/native-button build && storybook build",
     "tsc:check": "tsc --noEmit",
     "test:storybook": "vitest run"
   },

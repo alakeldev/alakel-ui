@@ -38,6 +38,21 @@ The repository uses pnpm workspaces, Storybook for component development and doc
 pnpm install --frozen-lockfile
 pnpm --filter @alakel/home-page dev
 pnpm --filter @alakel/web-storybook storybook
+pnpm --filter @alakel/native-storybook storybook
+```
+
+For on-device Native Storybook, use one of the following commands:
+
+```bash
+pnpm --filter @alakel/native-storybook storybook:android
+pnpm --filter @alakel/native-storybook storybook:ios
+```
+
+Run the Native Storybook browser tests after installing Chromium with `pnpm --filter @alakel/native-storybook exec playwright install chromium`:
+
+```bash
+pnpm --filter @alakel/native-storybook tsc:check
+pnpm --filter @alakel/native-storybook test:storybook
 ```
 
 ## Contributing

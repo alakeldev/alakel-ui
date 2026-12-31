@@ -2,7 +2,8 @@ import { Icon3D, icon3DGroups, icon3DNames } from "@alakel/icons";
 import preview from "../../.storybook/preview";
 
 const meta = preview.meta({
-  title: "Web/Icons/3D",
+  title: "Web Packages/Icons/3D",
+  id: "web-icons-3d",
   component: Icon3D,
   args: { name: "home", size: 52, color: "#3669a8", accent: "#b1e6e9" },
   argTypes: {

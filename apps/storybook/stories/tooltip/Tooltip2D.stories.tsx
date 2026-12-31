@@ -10,7 +10,8 @@ import {
 } from "./Tooltip.controls";
 
 const meta = preview.meta({
-  title: "Web/Tooltip/2D",
+  title: "Web Packages/Tooltip/2D",
+  id: "web-tooltip-2d",
   component: Tooltip,
   args: {
     ...tooltipArgs,

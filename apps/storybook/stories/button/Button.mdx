@@ -1,0 +1,42 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Web Packages/Button" name="Documentation" />
+
+# Button
+
+A styled React button with flat (2D) and dimensional (3D) variants. Use it for actions such as saving, confirming, or opening a dialog.
+
+## Installation
+
+```sh
+npm install @alakel/button
+```
+
+Requires React 19.3.1 or later within React 19.
+
+## Usage
+
+Import the stylesheet once in your application entry point or Next.js root layout, then import the component where needed.
+
+```tsx
+import "@alakel/button/styles.css";
+import { Button } from "@alakel/button";
+
+export function SaveButton() {
+  return <Button variant="inset" palette="sky">Save changes</Button>;
+}
+```
+
+## API
+
+- `variant`: select a 2D or 3D design; defaults to `slate`.
+- `palette`: `ink`, `garden`, `alloy`, `sky`, `oat`, `mint`, `plum`, or `ice`; defaults to `ink`.
+- `size`: `sm`, `md`, or `lg`; defaults to `md`.
+- `startIcon`, `endIcon`: optional React nodes.
+- Native button props, including `type` (default `button`), `disabled`, `onClick`, and React 19 `ref`.
+
+Use a descriptive label for actions and supply `aria-label` for icon-only buttons. Set `type="submit"` explicitly for form submission.
+
+## Explore
+
+<a href="/?path=/story/web-button-2d--variant-collection" target="_top">2D variants</a> · <a href="/?path=/story/web-button-3d--variant-collection" target="_top">3D variants</a> · <a href="/?path=/story/web-button-3d--icon-collection" target="_top">Buttons with icons</a> · <a href="https://www.npmjs.com/package/@alakel/button">npm package</a>

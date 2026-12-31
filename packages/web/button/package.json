@@ -1,6 +1,6 @@
 {
   "name": "@alakel/button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A reusable React button component for web applications.",
   "keywords": [
     "react",

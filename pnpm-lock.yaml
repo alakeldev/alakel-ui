@@ -204,11 +204,11 @@ importers:
   apps/storybook:
     dependencies:
       '@alakel/button':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       '@alakel/icons':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -247,11 +247,11 @@ importers:
   apps/website:
     dependencies:
       '@alakel/button':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       '@alakel/icons':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -292,13 +292,13 @@ importers:
 
 packages:
 
-  '@alakel/button@0.1.0':
-    resolution: {integrity: sha512-d7udKslC0duTI1JJT8HVIuAIaA3GOlDF5eVtipbZx4Np9zEarNkcj3fGIk17PNaZgiwvKhKCsy7dOSZrpibbUg==}
+  '@alakel/button@0.1.1':
+    resolution: {integrity: sha512-ndvELP5FRSHErsIBwdDhrMiVJzYZKvYi2C5+k7NYCmV222UJzVHcX5lquXsnpjMZcuvPZPjWwdfVVN5UsHDZiw==}
     peerDependencies:
       react: ^19.3.1
 
-  '@alakel/icons@0.1.0':
-    resolution: {integrity: sha512-cmvWM1Zebf9D6hO+QtwCvr+dPZ2Hw6a2cd0fFwVaxnK1nNO9ONRnyrKHziJEXRqzZeC9ZoRcFvuWHd2KmbtYmg==}
+  '@alakel/icons@0.1.1':
+    resolution: {integrity: sha512-+UbCMXIln9iNw7+aFaDUu3zUTD5U77RnBqxlhFx0g0/v378MxecwsozAwppL6PO2hIEpoVtyyPy4UgojqI00Iw==}
     peerDependencies:
       react: ^19.3.1
 
@@ -1611,11 +1611,11 @@ packages:
 
 snapshots:
 
-  '@alakel/button@0.1.0(react@19.3.1)':
+  '@alakel/button@0.1.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@alakel/icons@0.1.0(react@19.3.1)':
+  '@alakel/icons@0.1.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
 

@@ -8,7 +8,17 @@ An original set of 77 dimensional React SVG icons. It uses no third-party icon a
 npm install @alakel/icons
 ```
 
-For use with `@alakel/button` (installed separately):
+## Usage
+
+Icons render as SVG and require no stylesheet.
+
+```tsx
+import { Icon3D } from "@alakel/icons";
+
+<Icon3D name="mail" size={24} />
+```
+
+For use with `@alakel/button` (installed separately), import the button stylesheet once in your application entry point (or Next.js root layout):
 
 ```tsx
 import "@alakel/button/styles.css";

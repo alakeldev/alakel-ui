@@ -6,7 +6,7 @@ import {
 } from "@alakel/button";
 import { Icon3D, icon3DGroups, icon3DNames } from "@alakel/icons";
 import { fn } from "storybook/test";
-import preview from "../.storybook/preview";
+import preview from "../../.storybook/preview";
 import {
   ButtonVariantGallery,
   buttonArgs,

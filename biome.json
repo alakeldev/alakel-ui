@@ -13,7 +13,8 @@
       "**/*.mts",
       "**/*.cts",
       "**/*.json",
-      "**/*.jsonc"
+      "**/*.jsonc",
+      "!**/.rnstorybook/storybook.requires.ts"
     ]
   },
   "formatter": {

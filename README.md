@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/website/public/favicon.svg" alt="Alakel UI logo" width="72" height="72" />
+  <img src="apps/home-page/public/favicon.svg" alt="Alakel UI logo" width="72" height="72" />
 </p>
 
 <h1 align="center">Alakel UI</h1>
@@ -36,8 +36,8 @@ The repository uses pnpm workspaces, Storybook for component development and doc
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm --filter @alakel/website dev
-pnpm --filter @alakel/storybook storybook
+pnpm --filter @alakel/home-page dev
+pnpm --filter @alakel/web-storybook storybook
 ```
 
 ## Contributing

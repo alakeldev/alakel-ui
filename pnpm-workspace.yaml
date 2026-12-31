@@ -5,5 +5,5 @@ packages:
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@alakel/button@0.1.0'
-  - '@alakel/icons@0.1.0'
+  - '@alakel/button@0.1.1'
+  - '@alakel/icons@0.1.1'

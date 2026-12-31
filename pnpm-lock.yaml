@@ -209,6 +209,9 @@ importers:
       '@alakel/icons':
         specifier: 0.1.1
         version: 0.1.1(react@19.3.1)
+      '@alakel/tooltip':
+        specifier: 0.1.0
+        version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -320,6 +323,12 @@ packages:
     resolution: {integrity: sha512-+UbCMXIln9iNw7+aFaDUu3zUTD5U77RnBqxlhFx0g0/v378MxecwsozAwppL6PO2hIEpoVtyyPy4UgojqI00Iw==}
     peerDependencies:
       react: ^19.3.1
+
+  '@alakel/tooltip@0.1.0':
+    resolution: {integrity: sha512-Rz0Bs+apWvEW9sqkE+Qf+uBg42sc8yBMOMtOmq/6j/7r79VkJ8CZbpijfktbeDUcSsDhWZcR7YEamnBcFecv9g==}
+    peerDependencies:
+      react: ^19.3.1
+      react-dom: ^19.3.1
 
   '@biomejs/biome@2.6.12':
     resolution: {integrity: sha512-gOBoblH1yDwGDBlg0uk8lc+Gwynfcj38FzUljRRR+6bG8m+ehK+FjRf3NbrcwRR90v3/4lBs09/Whmfzx+viRA==}
@@ -1661,6 +1670,12 @@ snapshots:
   '@alakel/icons@0.1.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
+
+  '@alakel/tooltip@0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@biomejs/biome@2.6.12':
     optionalDependencies:

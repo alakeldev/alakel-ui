@@ -21,7 +21,6 @@ export function Icon3D({
   name,
   size = "1em",
   accent = "var(--alakel-button-accent, currentColor)",
-  ref,
   ...props
 }: Icon3DProps) {
   const id = useId();
@@ -37,7 +36,6 @@ export function Icon3D({
       role="img"
       aria-label={props["aria-label"] ?? name}
       {...props}
-      ref={ref}
       data-alakel-icon3d=""
     >
       <IconMaterials id={id} accent={accent} name={name} />

@@ -19,6 +19,6 @@ export function Example() {
 }
 ```
 
-Use any React node as `startIcon` or `endIcon`, including the separately installed `@alakel/icons` package.
+Use any React node as `startIcon` or `endIcon`, including the separately installed `@alakel/icons` package. For icon-only buttons, provide an accessible name with `aria-label`. Native button props, including React 19 `ref`, are supported.
 
 The package exports `Button`, its prop and variant types, and the supported variant, palette, and size lists. It is an ESM package with TypeScript declarations and React as a peer dependency.

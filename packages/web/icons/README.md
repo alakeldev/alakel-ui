@@ -30,7 +30,7 @@ import { Icon3D } from "@alakel/icons";
 </Button>
 ```
 
-`Icon3D` also works independently with `name`, `size`, `color`, and `accent`. The button does not depend on the icon package.
+`Icon3D` also works independently with `name`, `size`, `color`, and `accent`. Icons are decorative by default; give meaningful standalone icons an accessible name with `aria-label` or `aria-labelledby`. The button does not depend on the icon package.
 
 ## Source guide
 

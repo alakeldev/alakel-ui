@@ -78,6 +78,12 @@
   cursor: not-allowed;
 }
 
+@media (forced-colors: active) {
+  .alakel-button:disabled {
+    opacity: 1;
+  }
+}
+
 .alakel-button-label {
   position: relative;
   min-inline-size: 0;

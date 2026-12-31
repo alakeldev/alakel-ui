@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 
 export const button2DVariants = [
   "slate",
@@ -56,7 +56,7 @@ function ButtonIcon({
   position: "start" | "end";
   children?: ReactNode;
 }) {
-  if (children == null || children === false) return null;
+  if (children == null || typeof children === "boolean") return null;
   return (
     <span
       aria-hidden="true"
@@ -67,7 +67,7 @@ function ButtonIcon({
   );
 }
 
-export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
+export interface ButtonProps extends ComponentPropsWithRef<"button"> {
   variant?: ButtonVariant;
   palette?: ButtonPalette;
   size?: ButtonSize;

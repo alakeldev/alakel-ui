@@ -9,9 +9,9 @@ type Surface = {
   transform: string;
 };
 
-const cache = new Map<Icon3DName, Surface[]>();
+const cache = new Map<Icon3DName, readonly Surface[]>();
 
-export function surfacesFor(name: Icon3DName): Surface[] {
+export function surfacesFor(name: Icon3DName): readonly Surface[] {
   const cached = cache.get(name);
   if (cached) return cached;
   const shape = iconShapes[name];

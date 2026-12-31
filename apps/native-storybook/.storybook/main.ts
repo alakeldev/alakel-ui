@@ -11,4 +11,26 @@ export default defineMain({
     "@storybook/addon-docs",
   ],
   framework: "@storybook/react-native-web-vite",
+  viteFinal(config) {
+    return {
+      ...config,
+      optimizeDeps: {
+        ...config.optimizeDeps,
+        include: [
+          ...(config.optimizeDeps?.include ?? []),
+          "storybook/internal/core-events",
+          "storybook/theming",
+        ],
+      },
+      resolve: {
+        ...config.resolve,
+        dedupe: [
+          ...(config.resolve?.dedupe ?? []),
+          "react",
+          "react-dom",
+          "react-native-web",
+        ],
+      },
+    };
+  },
 });

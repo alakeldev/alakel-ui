@@ -1,0 +1,56 @@
+{
+  "name": "@alakel/native-button",
+  "version": "0.0.0",
+  "description": "A reusable React Native button component.",
+  "keywords": [
+    "react-native",
+    "button",
+    "ui",
+    "typescript",
+    "components"
+  ],
+  "author": "Abdullah Alakel",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alakeldev/alakel-ui.git",
+    "directory": "packages/native/button"
+  },
+  "homepage": "https://ui.alakel.dev/",
+  "bugs": {
+    "url": "https://github.com/alakeldev/alakel-ui/issues"
+  },
+  "scripts": {
+    "tsc:check": "tsc --noEmit",
+    "build": "rm -rf dist && tsc",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-native": "^0.88.2"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

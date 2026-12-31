@@ -8,7 +8,7 @@ A React 19 button component for web applications, with 7 flat and 17 dimensional
 npm install @alakel/button
 ```
 
-Import the stylesheet once in your application entry point (or Next.js root layout).
+Import the stylesheet once in your application entry point (or Next.js root layout) to apply the built-in button styles. Importing the component alone renders an unstyled button.
 
 ```tsx
 import "@alakel/button/styles.css";

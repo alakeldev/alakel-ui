@@ -4,6 +4,7 @@ type Contour = Point[];
 
 const equal = (a: Point, b: Point) =>
   Math.abs(a[0] - b[0]) < 0.0001 && Math.abs(a[1] - b[1]) < 0.0001;
+const bevelBands = [0, Math.PI / 6, Math.PI / 3, Math.PI / 2];
 const clamp = (n: number, min: number, max: number) =>
   Math.min(max, Math.max(min, n));
 
@@ -55,7 +56,7 @@ function arc(
   });
 }
 
-export function sampleContours(path: string): Contour[] {
+function sampleContours(path: string): Contour[] {
   const tokens =
     path.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g) ?? [];
   const contours: Contour[] = [];
@@ -317,15 +318,14 @@ function prepareSolid(
           p3(ra, wallDepth + zOffset),
         ],
       });
-      const bands = [0, Math.PI / 6, Math.PI / 3, Math.PI / 2];
       const shoulder = (p: Point, r: Point, angle: number): Point3 => [
         p[0] + (r[0] - p[0]) * Math.sin(angle),
         p[1] + (r[1] - p[1]) * Math.sin(angle),
         zOffset + rimZ * (1 - Math.cos(angle)),
       ];
-      for (let band = 0; band < bands.length - 1; band++) {
-        const start = bands[band] ?? 0;
-        const end = bands[band + 1] ?? Math.PI / 2;
+      for (let band = 0; band < bevelBands.length - 1; band++) {
+        const start = bevelBands[band] ?? 0;
+        const end = bevelBands[band + 1] ?? Math.PI / 2;
         const turn = Math.sin((start + end) / 2);
         const tone = Math.round(clamp(5 + (light - 5) * turn, 0, 6));
         bevels.push({

@@ -37,14 +37,16 @@ const arrow = (direction: "left" | "right" | "up" | "down") => {
 };
 const chevron = (left: boolean) =>
   roundedPolygon(
-    [
-      [8, 3.8],
-      [17, 12],
-      [8, 20.2],
-      [5.3, 17.4],
-      [11.3, 12],
-      [5.3, 6.6],
-    ].map(([x, y]) => [left ? 24 - (x ?? 0) : (x ?? 0), y ?? 0]),
+    (
+      [
+        [8, 3.8],
+        [17, 12],
+        [8, 20.2],
+        [5.3, 17.4],
+        [11.3, 12],
+        [5.3, 6.6],
+      ] as const
+    ).map(([x, y]) => [left ? 24 - x : x, y]),
     0.65,
   );
 const searchBody =
@@ -73,18 +75,18 @@ const refreshTop =
 const refreshBottom =
   "M20.7 13.9a9 9 0 0 1-15.1 5.9l-1.8 1.8v-7.4h7.4l-2.4 2.4a5.6 5.6 0 0 0 8.5-2.7Z";
 const star = roundedPolygon(
-  Array.from({ length: 10 }, (_, i) => {
+  Array.from({ length: 10 }, (_, i): [number, number] => {
     const a = -Math.PI / 2 + (i * Math.PI) / 5;
     const r = i % 2 ? 4.5 : 10;
-    return [12 + r * Math.cos(a), 12 + r * Math.sin(a)] as [number, number];
+    return [12 + r * Math.cos(a), 12 + r * Math.sin(a)];
   }),
   0.55,
 );
 const gear = roundedPolygon(
-  Array.from({ length: 32 }, (_, i) => {
+  Array.from({ length: 32 }, (_, i): [number, number] => {
     const a = (i * Math.PI) / 16 - Math.PI / 2;
     const r = i % 4 === 0 || i % 4 === 3 ? 9.7 : 7.6;
-    return [12 + r * Math.cos(a), 12 + r * Math.sin(a)] as [number, number];
+    return [12 + r * Math.cos(a), 12 + r * Math.sin(a)];
   }),
   0.5,
 );

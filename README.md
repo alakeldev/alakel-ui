@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://ui.alakel.dev/">Website</a> ·
   <a href="https://web.ui.alakel.dev/">Web Storybook</a> ·
+  <a href="https://native.ui.alakel.dev/">Native Storybook</a> ·
   <a href="https://www.npmjs.com/org/alakel">npm</a>
 </p>
 
@@ -23,7 +24,7 @@ Each package is designed to work on its own, giving developers the freedom to ch
 ## Project structure
 
 ```text
-apps/             Website and component documentation
+apps/             Website and Storybook documentation
 packages/
   web/            React web components
   native/         React Native components

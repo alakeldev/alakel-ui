@@ -1,0 +1,39 @@
+.alakel-tooltip[data-palette="ink"] {
+  --alakel-tooltip-fill: light-dark(#303846, #343e4e);
+  --alakel-tooltip-text: #fff;
+}
+
+.alakel-tooltip[data-palette="garden"] {
+  --alakel-tooltip-fill: light-dark(#b4c8ad, #c0d8bc);
+  --alakel-tooltip-text: #16291d;
+}
+
+.alakel-tooltip[data-palette="alloy"] {
+  --alakel-tooltip-fill: light-dark(#b4c9da, #e8cf89);
+  --alakel-tooltip-text: #172635;
+}
+
+.alakel-tooltip[data-palette="sky"] {
+  --alakel-tooltip-fill: light-dark(#263858, #34496d);
+  --alakel-tooltip-text: #fff;
+}
+
+.alakel-tooltip[data-palette="oat"] {
+  --alakel-tooltip-fill: light-dark(#dbc0a2, #c1d8ec);
+  --alakel-tooltip-text: #292019;
+}
+
+.alakel-tooltip[data-palette="mint"] {
+  --alakel-tooltip-fill: light-dark(#295740, #c7e4d3);
+  --alakel-tooltip-text: light-dark(#fff, #173b2a);
+}
+
+.alakel-tooltip[data-palette="plum"] {
+  --alakel-tooltip-fill: light-dark(#573c60, #69406e);
+  --alakel-tooltip-text: #fff;
+}
+
+.alakel-tooltip[data-palette="ice"] {
+  --alakel-tooltip-fill: light-dark(#c5dceb, #365773);
+  --alakel-tooltip-text: light-dark(#182b3d, #fff);
+}

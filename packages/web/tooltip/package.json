@@ -1,0 +1,65 @@
+{
+  "name": "@alakel/tooltip",
+  "version": "0.1.0",
+  "description": "Accessible, customizable 2D and 3D tooltips for React web applications.",
+  "keywords": [
+    "react",
+    "tooltip",
+    "ui",
+    "typescript",
+    "components"
+  ],
+  "author": "Abdullah Alakel",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alakeldev/alakel-ui.git",
+    "directory": "packages/web/tooltip"
+  },
+  "homepage": "https://ui.alakel.dev/",
+  "bugs": {
+    "url": "https://github.com/alakeldev/alakel-ui/issues"
+  },
+  "scripts": {
+    "tsc:check": "tsc --noEmit",
+    "build": "rm -rf dist && tsc && cp -R src/styles dist && printf 'export {};\\n' > dist/styles.d.ts",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./dist/styles/index.css"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@floating-ui/react": "0.27.20"
+  }
+}

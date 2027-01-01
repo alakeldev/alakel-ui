@@ -1,0 +1,52 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Native Packages/Badge" name="Docs" />
+
+# Badge
+
+A compact, non-interactive React Native badge for status labels, numeric counts, and dot indicators. Classic, Facet, and Crystal shapes provide the Alakel UI signature in light and dark themes.
+
+## Installation
+
+```sh
+npm install @alakel/native-badge react-native-svg
+```
+
+Requires React 19.3, React Native 0.88.2, and react-native-svg 15.16, or compatible versions within their declared peer dependency ranges. With Expo, use `npx expo install react-native-svg` if needed.
+
+## Usage
+
+Import the component directly. No separate stylesheet is required.
+
+```tsx
+import { Badge } from "@alakel/native-badge";
+
+export function PaymentStatus() {
+  return <Badge shape="facet" color="success">Paid</Badge>;
+}
+```
+
+For notifications and presence indicators:
+
+```tsx
+<Badge kind="count" count={123} accessibilityLabel="123 unread messages" />
+<Badge kind="dot" color="success" accessibilityLabel="Online" />
+```
+
+## API
+
+- `kind`: `label`, `count`, or `dot` (default: `label`).
+- `shape`: `classic`, `facet`, or `crystal` for labels (default: `classic`).
+- `variant`: `solid`, `soft`, or `outline` for labels and counts (default: `soft`).
+- `color`: `default`, `info`, `success`, `warning`, or `error` (default: `default`).
+- `size`: `sm` or `md` (default: `md`).
+- `theme`: `system`, `light`, or `dark` (default: `system`).
+- `showAccent`: optional accent mark for labels (default: `false`).
+- `count`, `max`, and `showZero`: numeric indicators; counts above the limit display a plus suffix (default limit: `99`, zero hidden).
+- `accessibilityLabel`, `style`, and `testID`: labeling, styling, and testing.
+
+Use short labels for statuses and a descriptive accessibility label for dots. Badges communicate information, not actions, and do not have press behavior.
+
+## Explore
+
+<a href="/?path=/story/native-packages-badge--collection" target="_top">Shape and theme collection</a> · <a href="/?path=/story/native-packages-badge--indicators" target="_top">Dots and counts</a> · <a href="https://www.npmjs.com/package/@alakel/native-badge">npm package</a>

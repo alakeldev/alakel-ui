@@ -1,32 +1,27 @@
 {
   "name": "@alakel/native-storybook",
   "version": "0.1.0",
-  "main": "index.ts",
+  "private": true,
+  "description": "Browser-based development and documentation for Alakel UI React Native components.",
+  "author": "Abdullah Alakel",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6008",
+    "build-storybook": "storybook build",
+    "tsc:check": "tsc --noEmit",
+    "test:storybook": "vitest run"
+  },
   "dependencies": {
     "@alakel/native-badge": "0.1.0",
     "@alakel/native-button": "0.1.0",
-    "@gorhom/bottom-sheet": "^5.2.14",
-    "@react-native-async-storage/async-storage": "2.2.0",
-    "@react-native-community/datetimepicker": "9.2.1",
-    "@react-native-community/slider": "5.2.1",
-    "@storybook/react-native": "^11.0.1",
-    "@storybook/react-native-ui-lite": "^11.0.1",
-    "cross-env": "^10.1.0",
-    "expo": "~58.1.5",
-    "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
-    "react-native-gesture-handler": "~3.3.0",
-    "react-native-reanimated": "4.7.1",
-    "react-native-safe-area-context": "~5.11.1",
-    "react-native-svg": "15.16.0",
-    "react-native-worklets": "0.13.3",
-    "storybook": "^11.1.2"
+    "react-native-svg": "15.16.0"
   },
   "devDependencies": {
     "@react-native/assets-registry": "0.88.2",
-    "@react-native/metro-config": "0.88.2",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/addon-docs": "^11.1.2",
     "@storybook/addon-vitest": "^11.1.2",
@@ -37,21 +32,9 @@
     "@vitest/coverage-v8": "^5.1.2",
     "playwright": "^1.66.1",
     "react-native-web": "~0.21.4",
+    "storybook": "^11.1.2",
     "typescript": "~6.0.3",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
-  },
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
-    "storybook:ios": "cross-env STORYBOOK_ENABLED=true expo start --ios",
-    "storybook:android": "cross-env STORYBOOK_ENABLED=true expo start --android",
-    "storybook": "storybook dev -p 6008",
-    "build-storybook": "storybook build",
-    "tsc:check": "tsc --noEmit",
-    "test:storybook": "vitest run"
-  },
-  "private": true
+  }
 }

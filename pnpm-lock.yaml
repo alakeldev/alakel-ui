@@ -231,6 +231,9 @@ importers:
 
   apps/native-storybook:
     dependencies:
+      '@alakel/native-badge':
+        specifier: 0.1.0
+        version: 0.1.0(react-native-svg@15.16.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@alakel/native-button':
         specifier: 0.1.0
         version: 0.1.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -289,6 +292,9 @@ importers:
         specifier: ^11.1.2
         version: 11.1.2(@types/react@19.3.4)(react@19.3.0)
     devDependencies:
+      '@react-native/assets-registry':
+        specifier: 0.88.2
+        version: 0.88.2(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))
       '@react-native/metro-config':
         specifier: 0.88.2
         version: 0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1)
@@ -468,6 +474,13 @@ packages:
     resolution: {integrity: sha512-+UbCMXIln9iNw7+aFaDUu3zUTD5U77RnBqxlhFx0g0/v378MxecwsozAwppL6PO2hIEpoVtyyPy4UgojqI00Iw==}
     peerDependencies:
       react: ^19.3.1
+
+  '@alakel/native-badge@0.1.0':
+    resolution: {integrity: sha512-rsAM1AjTYTNgpRKaVC4dYuUR7XYpUeIAMjQh1Xra73dYSyzsIBQ4bnozTXxmU1Oh04gGW3nDSb3HuoJQjJQwHA==}
+    peerDependencies:
+      react: ^19.3.0
+      react-native: ^0.88.2
+      react-native-svg: ^15.16.0
 
   '@alakel/native-button@0.1.0':
     resolution: {integrity: sha512-VBjsPeGSOHE2hUEGHsUM1xhwcy/3kf5xoX1laVX9jRPNNDMKPSkfwHQI3LAzy4/odek7HMq/6qGd2lL+22DSMA==}
@@ -1859,6 +1872,12 @@ packages:
   '@react-native/asset-utils@0.88.2':
     resolution: {integrity: sha512-pgCxATgFs5rR7f61ZluwEIW4WDc3qH9HlFqY9NxBO02SgoO9pfhMG/RmDu3TlVLprsfXGLb5hStbd2VEnnARCg==}
     engines: {node: ^22.13.0 || ^24.3.0 || >= 26.0.0}
+
+  '@react-native/assets-registry@0.88.2':
+    resolution: {integrity: sha512-8FHOqkgNq0PQI6VCI6qEqJ9wWvSHzsSf+DKiLNvaUzDaVWG0bTLAJDOdbDV3bjHgmcQa37lBVP9ZrQwmn9Q+rg==}
+    engines: {node: ^22.13.0 || ^24.3.0 || >= 26.0.0}
+    peerDependencies:
+      react-native: '*'
 
   '@react-native/babel-plugin-codegen@0.88.2':
     resolution: {integrity: sha512-YtJCKfzFnGKOAGRrJhNTvs/eRlD+Fs8TIB74mWl9ZWWdM6rrfebaYb/PtNvqK8ZpwvBpJk9UROw3HCNup9UFYg==}
@@ -4649,6 +4668,12 @@ snapshots:
     dependencies:
       react: 19.3.1
 
+  '@alakel/native-badge@0.1.0(react-native-svg@15.16.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1)
+      react-native-svg: 15.16.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+
   '@alakel/native-button@0.1.0(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)':
     dependencies:
       react: 19.3.0
@@ -6111,6 +6136,10 @@ snapshots:
   '@react-native-community/slider@5.2.1': {}
 
   '@react-native/asset-utils@0.88.2': {}
+
+  '@react-native/assets-registry@0.88.2(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))':
+    dependencies:
+      react-native: 0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1)
 
   '@react-native/babel-plugin-codegen@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:

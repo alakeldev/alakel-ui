@@ -1,0 +1,76 @@
+name: Home Page CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/home-page/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - 'biome.json'
+      - 'stylelint.config.mjs'
+      - '.stylelintignore'
+      - '.gitignore'
+      - '.github/workflows/home-page-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/home-page/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - 'biome.json'
+      - 'stylelint.config.mjs'
+      - '.stylelintignore'
+      - '.gitignore'
+      - '.github/workflows/home-page-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Home Page Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26'
+          check-latest: true
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Biome Check
+        run: pnpm exec biome check package.json biome.json apps/home-page
+
+      - name: Stylelint Check
+        run: pnpm exec stylelint "apps/home-page/**/*.css" --allow-empty-input
+
+      - name: TypeScript Check
+        run: pnpm --filter @alakel/home-page --fail-if-no-match run tsc:check
+
+      - name: Build
+        run: pnpm --filter @alakel/home-page --fail-if-no-match run build

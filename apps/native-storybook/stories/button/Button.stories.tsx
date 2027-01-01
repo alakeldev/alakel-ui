@@ -3,7 +3,7 @@ import {
   type ButtonTheme,
   type ButtonVariant,
 } from "@alakel/native-button";
-import type { Meta, StoryObj } from "@storybook/react-native";
+import type { Meta, StoryObj } from "@storybook/react-native-web-vite";
 import { StyleSheet, Text, View } from "react-native";
 import { expect, fn } from "storybook/test";
 
@@ -89,7 +89,7 @@ function Panel({ theme }: { theme: Exclude<ButtonTheme, "system"> }) {
       </Text>
       {variants.map((variant: ButtonVariant) => (
         <Button key={variant} variant={variant} theme={theme}>
-          {variant[0].toUpperCase() + variant.slice(1)}
+          {variant.charAt(0).toUpperCase() + variant.slice(1)}
         </Button>
       ))}
       {["Disabled", "Loading"].map((label) => (

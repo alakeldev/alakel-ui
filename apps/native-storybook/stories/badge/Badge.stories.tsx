@@ -1,5 +1,5 @@
 import { Badge, type BadgeProps, type BadgeTheme } from "@alakel/native-badge";
-import type { Meta, StoryObj } from "@storybook/react-native";
+import type { Meta, StoryObj } from "@storybook/react-native-web-vite";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { expect } from "storybook/test";
@@ -135,7 +135,7 @@ function Section({
 }
 
 function IndicatorExamples({
-  theme,
+  theme = "system",
   includeZero = false,
 }: {
   theme?: BadgeTheme;
@@ -291,7 +291,7 @@ export const Collection: Story = {
 export const Indicators: Story = {
   args: { children: "New" },
   parameters: { controls: { disable: true } },
-  render: ({ theme }) => (
+  render: ({ theme = "system" }) => (
     <View style={styles.row}>
       <IndicatorExamples theme={theme} includeZero />
     </View>

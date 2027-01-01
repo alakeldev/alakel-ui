@@ -41,12 +41,7 @@ pnpm --filter @alakel/web-storybook storybook
 pnpm --filter @alakel/native-storybook storybook
 ```
 
-For on-device Native Storybook, use one of the following commands:
-
-```bash
-pnpm --filter @alakel/native-storybook storybook:android
-pnpm --filter @alakel/native-storybook storybook:ios
-```
+Native Storybook is a browser-based React Native Web showcase. The published Native packages can still be used in iOS and Android applications.
 
 Run the Native Storybook browser tests after installing Chromium with `pnpm --filter @alakel/native-storybook exec playwright install chromium`:
 

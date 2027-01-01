@@ -19,6 +19,7 @@
     "biome:fix": "biome check --write .",
     "stylelint:check": "stylelint \"**/*.css\" --allow-empty-input",
     "stylelint:fix": "stylelint \"**/*.css\" --fix --allow-empty-input",
+    "tsc:check": "pnpm -r run tsc:check",
     "changeset-release:prepare": "changeset && changeset version",
     "changeset-release": "changeset publish"
   },

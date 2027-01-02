@@ -172,19 +172,11 @@ h1 {
   font-size: 0.95rem;
 }
 
-.credit a {
-  color: var(--focus);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.license-link {
-  font-weight: 650;
-}
-
+.credit a,
 .footer-nav a,
 .license-link {
+  color: var(--focus);
+  font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
